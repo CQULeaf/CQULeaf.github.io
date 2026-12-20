@@ -10,13 +10,13 @@
       {% if page.lang == "zh" %}
         两段录像分开录制，按各自接到任务的时间对齐，原速播放。先做完的那边会停在最后一帧。
       {% else %}
-        Skydive on the left, CUA on the right. Separate recordings at normal speed, aligned at each request. The first side to finish freezes. The annotation at the end is a separate demo.
+        I recorded the two runs separately and lined them up at the start of each request. Both play at normal speed. The first side to finish holds on its last frame.
       {% endif %}
     {% else %}
       {% if page.lang == "zh" %}
         录像从倒计时的最后两秒开始。留意右边的<a class="sd-cue" href="{{ film_src }}.mp4#t=12">批次编号（00:12）</a>。
       {% else %}
-        The sorting station on my main display. The recording starts in the last two seconds of the countdown. Watch the batch ID around 00:12.
+        The recording starts with two seconds left on the countdown. Watch the <a class="sd-cue" href="{{ film_src }}.mp4#t=12">batch ID (00:12)</a> on the right.
       {% endif %}
     {% endif %}
     <a href="{{ film_src }}.mp4">{% if page.lang == "zh" %}查看原片{% else %}Open video{% endif %}</a>

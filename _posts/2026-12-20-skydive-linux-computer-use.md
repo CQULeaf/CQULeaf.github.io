@@ -5,7 +5,7 @@ language: en
 translation_url: /zh/2026-12-20-skydive-linux-computer-use/
 permalink: /2026-12-20-skydive-linux-computer-use/
 title: Why I Gave My AI Agent the Main Screen Again
-subtitle: Testing Skydive against my usual computer-use setup on Linux
+subtitle: I gave Skydive and my usual computer-use setup the same six tasks on Linux
 tags: [Linux, Computer Use]
 readtime: true
 share-img: /assets/posts/skydive-linux/sorting.jpg
@@ -13,110 +13,121 @@ css: [/assets/posts/skydive-linux/article.css]
 js: [/assets/posts/skydive-linux/motionlab.js]
 ---
 
-Three months ago, I had a small program sample the position of my mouse pointer and the active window on my Linux desktop 193 times.
+Three months ago, I got so tired of my AI agent taking over my mouse that I gave it a virtual machine of its own.
 
-My favorite result was that neither changed in a single sample.
+I even had Codex write a little program to keep an eye on my mouse. While the agent clicked buttons and typed in Chinese inside the VM, the program checked the pointer position and the active window on my desktop. All 193 readings were identical. I wrote about that experiment in [Giving My Linux AI Agent Its Own Desktop](/2026-09-08-linux-computer-use-isolated-desktop/).
 
-This week I asked Codex to put a demo on my main screen. I’d take my hands off the keyboard and mouse, watch the agent work, and go back to what I was doing once it finished.
+Then I tried OpenAI’s [Skydive](https://openai.com/index/meet-skydive/) on Linux. I could type a few words and watch it work its way around the screen. A few sessions later, I asked Codex to put the demo on my main display.
 
-The funny thing is, we still fight over the mouse.
+Skydive still takes over my mouse. This time I’m happy to let go and watch.
 
-## How long am I willing to wait?
+## How long can five clicks take?
 
-In September, when I wrote [Giving My Linux AI Agent Its Own Desktop](/2026-09-08-linux-computer-use-isolated-desktop/), I had a very practical question. Could I keep working while the agent clicked through a form in another window? I set up a QEMU/KVM virtual machine for it. Even the viewer opened in read-only mode.
+I wanted to see how much faster Skydive was than the setup I’d been using since September. Codex and I built a little app called MotionLab with six tasks. The biggest gap came on a task that took just five clicks.
 
-That worked for jobs we could do in parallel. It also added a little friction. Suppose I already have a plot open on my workstation, zoomed in on the part I care about. In the VM, I have to get the file across, open another copy of the application and find that view again. What if all I want is for the agent to point out the highest peak?
+Start with [the targets (00:12)](/assets/posts/skydive-linux/comparison.mp4#t={{ site.data.skydive_trials.trials[1].chapter_s }}){: .sd-cue}. Click the yellow target and another one lights up somewhere else. Hit five and you’re done.
 
-When OpenAI released [Skydive](https://openai.com/index/meet-skydive/), I wanted to find out how much time would pass between handing over the mouse and getting it back.
-
-One clip from the tests captures why I changed my mind. There’s a yellow target on the screen. Hit it and the next one lights up somewhere else. Line up the two recordings at the start of each request and **by the time Skydive hits its fifth target, my usual setup has hit one.** Both eventually get all five right.
-
-## Where does the next frame come from?
-
-Of the tools I tried in September, the one I kept was [agent-sh/computer-use-linux](https://github.com/agent-sh/computer-use-linux). For this comparison, GPT-6.3 Astra in Codex called version 0.7.52 of that tool over MCP. I use CUA as shorthand for this particular combination in the figures.
-
-Codex can request a screenshot or read the accessibility information a Linux application exposes. With a regular checkbox, that can include its label and whether it’s checked. In the report task, Codex could address the text field by its control index, set its value, and change two checkboxes.
-
-A custom drawing area may expose little more than the drawing area itself. The location of the next yellow target only becomes visible after a hit. Codex has to get the updated screen, decide where to click, and send the coordinates back to the tool.
-
-{% include skydive/feedback.html %}
-
-In [OpenAI’s description of Skydive](https://openai.com/index/meet-skydive/), the model continues to receive screen video while actions are in progress. That gave me a pair of tasks to compare. One would need a fresh look at the screen after every click. In the other, every starting point and destination would be visible from the beginning. Both involved several mouse movements. Would the gap be similar?
-
-## Getting it running on Linux
-
-My workstation runs Ubuntu 24.04.5, GNOME and X11. At the time of writing, [OpenAI’s help page](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows) covers Mac and Windows. On Linux I used [Freefall 0.13.2](https://github.com/colonelpanic8/freefall/releases/tag/v0.13.2), a community client.
-
-The account check succeeded and the service appeared available, yet my first attempts to start a live session kept returning HTTP 403. It took a while before the connection worked and I saw the first actual click in the test window. I couldn’t establish what made the difference.
-
-[Freefall’s documentation](https://github.com/colonelpanic8/freefall/tree/v0.13.2#readme) spells out the tradeoff. The client uses an existing Codex sign-in, connects over an undocumented WebRTC protocol and streams the shared screen to the service. I have to think about what the client can see on the shared display as well as which window I want it to operate. At my desk I prefer typing. I kept the microphone, system audio and wake word off throughout.
-
-I have two displays and initially wanted the agent to work on the second one. Under X11, both displays share a pointer, keyboard and input focus. Moving the window to the right can still interrupt what I’m typing on the left. That much hasn’t changed since September.
-
-## Six tasks, twice each
-
-Codex and I put together a small GTK 3 application called MotionLab. It opens real desktop windows with synthetic tables, plots and experiment results. The application receiving the input logs the clicks, checks the submitted values and decides when a task is complete.
-
-We ran the two setups separately on isolated 1280 × 720 X11 desktops. Each pair used the same instructions, data and random seed. There was one timed run per setup per task. These were temporary test desktops. I’ll come back to my main screen in a moment.
+Skydive is on the left. On the right, GPT-6.3 Astra in Codex looks at a screenshot, decides where to click and calls [computer-use-linux](https://github.com/agent-sh/computer-use-linux) to move the mouse. I’ve labeled that combination CUA in the video.
 
 {% include skydive/film.html clip="comparison" %}
 
-The last task looks a lot like choosing a policy from my own experiment results. Six policies each get 128 episodes per random seed, with three seeds. To qualify, a policy needs at least 108 successes on **each** seed and a P95 latency of at most 45 ms. Among the qualifiers, the highest total wins, with lower latency breaking a tie.
+**By the time Skydive hits its fifth target, CUA has hit one.**
 
-KITE looks tempting at 361 successes, but its middle column reads 107. HALO and SAGE both have 355 successes, with latencies of 38 and 41 ms respectively. Both setups chose HALO, worked out that 355 out of 384 is about 92.4%, and remembered to check the box to keep failed samples. They had one chance to submit.
+Look at [the pointer on the right (00:18)](/assets/posts/skydive-linux/comparison.mp4#t=18){: .sd-cue}. The second target is already glowing near the middle of the window. The pointer is still parked on that tiny “1” over on the left. If I were waiting to use my computer, I’d be tempted to reach over and click it myself.
 
-{% include skydive/results.html %}
+Skydive got a little carried away during the warm-up. The first target disappeared and it gave the empty spot one more click.
 
-Both passed all six. CUA took 65.61 seconds in total and Skydive took 24.78, a difference of 40.83 seconds. The **2.65×** figure is the ratio of those totals.
+## What took so long between clicks?
 
-Skydive’s clock starts at session launch and includes the WebRTC connection. CUA’s starts at the first request for the state of the application and includes the model and tool round trips. Both clocks stop when the test window confirms success. The time I spent getting past the earlier connection failures is outside the table. In a warm-up, Skydive also clicked once more where the previous target had been.
-
-If you remember the 17× and 26× figures from [OpenAI’s announcement](https://openai.com/index/meet-skydive/), those measured how quickly Skydive could click in response to new visual information at the Default and Fastest settings. The reference was ChatGPT computer use with GPT-6.1 Terra. My comparison uses a different baseline and times complete tasks, including connecting, reading tables, doing arithmetic and submitting forms.
-
-## What if the first clicks line up?
-
-I wondered how much of the lead in the target task came from getting the first click in early. So I moved the first hit on each side to time zero and looked at the remaining four.
+Set **Align at** to **First hit** below. That starts both clocks the instant each agent hits its first target.
 
 {% include skydive/timeline.html %}
 
-The next four hits took Skydive **2.78 seconds** and CUA **18.39 seconds**. In the CUA log the five clicks went out in five separate rounds. Each time, the old target had to disappear before the agent could see where the next one was.
+Skydive took **2.78 seconds** to hit the remaining four targets. CUA took 18.39 seconds. Look at the first two dots on the CUA row. Those two clicks alone were **4.41 seconds** apart.
 
-Now look at the drag task. On the left are three solid shapes. On the right are three dashed outlines in a different order. All three pairs are visible at a glance. CUA supplied the three sets of start and end coordinates in a single round, and the tool executed them in sequence. From picking up the first shape to dropping the last, CUA took **2.30 seconds** and Skydive **1.86 seconds**.
+I went back through the log. After each hit, Codex had to ask for another screenshot.
 
-When I look at an interface now, I find myself asking **how many times will the agent have to wait for the screen to change before it can decide what to do next?**
+The [report form (00:37)](/assets/posts/skydive-linux/comparison.mp4#t={{ site.data.skydive_trials.trials[2].chapter_s }}){: .sd-cue} was easier. As soon as the window opened, Codex could read the text field and checkboxes through the Linux accessibility interface. One look at the form was enough to tell the tool to enter `RUN-737`, attach only the curve and save the report.
 
-That explains more of what I saw in these two clips than a count of mouse actions alone. With one timed run per task and different clients, model calls and network paths, I can’t tell how much of the time went to each component.
+The target was a circle we’d drawn on a canvas. It didn’t show up in the list of controls. After the first click, Codex had to wait for a fresh screenshot to find the next target and send its coordinates back to the tool. Then it had to do it all over again.
 
-### Try the two tasks yourself
+[Skydive gets a live video feed](https://openai.com/index/meet-skydive/). It can see the screen change while the mouse is still moving.
 
-Here are browser versions of all six tasks. Start with the targets, then switch to dragging. Try to predict where the next target will appear before you hit the current one. With the shapes, you can plan all three moves before you touch anything.
+{% include skydive/feedback.html %}
+
+## Dragging three shapes was a much closer race
+
+Take a look at [the drag task (00:58)](/assets/posts/skydive-linux/comparison.mp4#t={{ site.data.skydive_trials.trials[4].chapter_s }}){: .sd-cue}. Three solid shapes on the left, three matching outlines on the right. Drag each shape into place.
+
+This time Codex sent all three pairs of coordinates in one go. As soon as the tool dropped the circle, it could pick up the triangle without waiting for Codex to look again. From the first pickup to the last drop, CUA took 2.30 seconds and Skydive took 1.86. Less than half a second apart.
+
+I’d have had a hard time predicting that from the number of mouse movements. Try it yourself and you can see why. You can plan all three drags before your hand even touches the mouse. With the targets, you have no idea where the next one will pop up.
+
+### Your turn
+
+I’ve put all six tasks on this page. Start with the five yellow targets, then switch to task five and try dragging the shapes. On a phone, you can also tap a shape and then its outline.
 
 {% include skydive/practice.html %}
 
-The practice timer starts on your first action. The forms open inside this page, while the desktop tests used separate windows. On a phone you can also tap a shape and then its slot. The exercises run in the page without connecting to a desktop client. Their times aren’t directly comparable with the table.
+## Picking a policy for my robot
 
-## Back on my main screen
+I work on reinforcement learning for robots. After a training run, I often find myself staring at a big table of results trying to pick a policy. For [the last task (01:07)](/assets/posts/skydive-linux/comparison.mp4#t={{ site.data.skydive_trials.trials[5].chapter_s }}){: .sd-cue}, I made up a table like that for six policies and asked each agent to pick one.
 
-I asked Codex to put a simulated sorting station on my main display. A ten-second countdown appeared. I took my hand off the mouse.
+Each policy gets 128 episodes with each of three random seeds. If any column has fewer than 108 successes, or if P95 latency exceeds 45 ms, the policy is out. Of the ones left, the highest total wins. Lower latency breaks a tie.
 
-This time I shared just the 3840 × 2160 primary display. Codex sent four typed instructions in one Skydive session, waiting for the window to confirm each step before giving the next one. Skydive had to read the screen to decide which row to pick, where to drag the parts and what to put in the form.
+Go by the totals alone and you might pick KITE. It has 361 successes, but that middle column reads 107. One short. Among the qualifiers, HALO and SAGE tie at 355.
+
+HALO wins by 3 milliseconds. Both agents picked it, worked out the success rate of 92.4% and even remembered to check the box to keep the failed samples.
+
+Both got all six tasks right. CUA took 65.61 seconds in total and Skydive took 24.78. That’s a difference of just over 40 seconds.
+
+{% include skydive/results.html %}
+
+<details>
+  <summary>How did I time the six tasks?</summary>
+  <p>I used Ubuntu 24.04.5, Freefall 0.13.2 for Skydive and computer-use-linux 0.7.52 for CUA. Each setup ran each task once on a temporary 1280 × 720 X11 desktop, with the same instructions and data.</p>
+  <p>For Skydive, I started the clock as Freefall began to connect. For CUA, I started it when Codex first requested a screenshot. MotionLab stopped the clock when it registered a correct result. I left out the earlier attempts that failed to connect. The timer in the browser exercises starts on your first move.</p>
+  <p>The 2.65× in the table compares the total times for all six tasks. <a href="https://openai.com/index/meet-skydive/">OpenAI’s 17× and 26× figures</a> measure how quickly Skydive clicks in response to new information on screen, compared with GPT-6.1 Terra using ChatGPT’s existing computer use feature.</p>
+</details>
+
+## Getting Skydive running on Linux
+
+Skydive clicks fast. Getting it to click for the first time on my machine took a while.
+
+My workstation runs Ubuntu. [OpenAI’s help page](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows) lists Mac and Windows. Fortunately, someone had already built a Linux client called [Freefall](https://github.com/colonelpanic8/freefall/releases/tag/v0.13.2). I installed it, and the checks looked good. Account recognized. Service available. I clicked Connect and got HTTP 403. It took a few tries before I got through.
+
+As the [project’s README](https://github.com/colonelpanic8/freefall/tree/v0.13.2#readme) explains, Freefall uses my existing Codex sign-in and streams the display I choose to Skydive. I’d rather type than talk to my computer at work, so I left the microphone, system audio and wake word off.
+
+At first I gave it my second monitor. I liked the idea of Skydive working on the right while I kept typing on the left. The catch was that both displays shared one keyboard and mouse under X11. One click in a window on the right and my next few words could land over there too.
+
+If I was going to take my hands off the keyboard anyway, I might as well give it the main screen and get a good view.
+
+## Watching it work at my desk
+
+I asked Codex to open a simulated sorting station on my main display. I shared just that one 4K screen. A ten-second countdown gave me time to let go of the mouse.
+
+Codex sent Skydive four typed instructions over the course of the demo. First, pick a grasping policy and sort the three parts into their slots. Then fill out the work order and start the simulation. Once the plot came up, I wanted Skydive to circle the point where the gripper squeezed hardest.
 
 {% include skydive/film.html clip="sorting" %}
 
-It picked VEGA. Two of the five policies were faster, but one exceeded the error limit and the other fell short on success rate. All three parts landed on the first try. The arm following the pointer gets your attention, but I’d pause the video a few seconds later, at the batch number.
+Skydive picked VEGA. As it [sorted the parts (00:05)](/assets/posts/skydive-linux/sorting.mp4#t=5){: .sd-cue}, the arm followed the pointer back and forth across the screen. All three parts landed on the first try. Then it got to the work order.
 
-The work order says `MX-427`. For a moment, the field reads `MXEE`. Skydive clears it and tries again. You can even see the input method’s candidate window pop up. The final ID is correct. Three parts at 2.8 seconds each comes to 8.4 seconds, and it gets both checkboxes right. The form passes on its first submission.
+The batch ID was `MX-427`. What appeared in the box was `MXEE`.
 
-A single “passed” in the application log would hide those few seconds.
+Skydive deleted the letters and tried again. You can even see the input method’s list of suggestions pop up. By the time Skydive clicked the button to start the simulation, it had the ID right. It got the arithmetic right too. Three parts at 2.8 seconds each came to 8.4 seconds.
 
-Finally, a gripper contact force trace appears. Skydive draws a green circle around the highest point, adds an arrow and labels it **24 N at 4.2 seconds**. That’s exactly the kind of help I wanted with a plot I already had open. The circle sits on the screen and leaves the underlying plot untouched.
+The log says the form passed on the first submission. You’d have to watch the recording to see how much trouble those six characters gave it.
 
-From the live connection to the final annotation took 22.7 seconds. Sitting at my desk, I also had to wait through the countdown, the connection and a few seconds left for me to look at the result. The full-screen window was open for about 41 seconds. The parts moved in a simulation. No physical robot was connected.
+A plot of gripper contact force appeared. Skydive [circled the peak (00:25)](/assets/posts/skydive-linux/sorting.mp4#t=25){: .sd-cue} in green, drew an arrow pointing to it and wrote **24 N at 4.2 seconds**.
 
-## How we share the computer now
+**I like that little green circle.** When several curves cross, it can take a surprising number of words to explain which peak you mean. If I’ve already zoomed in on the part I’m looking at, Skydive can point straight at it. By the time I’d copied the file to the VM, opened it and zoomed back in to the same spot, I’d probably have found it myself.
 
-For files, code and system configuration I still prefer to have Codex use commands or APIs. [BrowserSkill](/2026-09-21-browserskill-codex-browser-workflow/) handles web pages. When I need an agent to work in the desktop window in front of me, Skydive is now my first choice. I’ve kept `computer-use-linux` available for when I specifically ask for it.
+It took 22.7 seconds from the moment Skydive connected to the final annotation. With the countdown at the start and a few seconds to look at the plot at the end, the whole demo took about 41 seconds.
 
-For a short job I’m happy to pause and watch the agent work through it. If I take over, it stops. Once it’s done, we end screen sharing and I get the keyboard and mouse back. Sometimes it’s useful to watch a mistyped ID get corrected or see exactly which peak the agent thinks I’m asking about.
+## Does my agent still need its own desktop?
 
-For a job that takes half an hour across several applications, I’d still like the agent to have a desktop of its own. I’m glad I took those 193 samples in September.
+When I ask Codex to operate a desktop app, it now uses Skydive by default. I can still ask for `computer-use-linux` by name. I still use the command line for code and configuration, and [BrowserSkill](/2026-09-21-browserskill-codex-browser-workflow/) for web pages.
+
+I’m happy to give up the mouse for 41 seconds. I even get to watch Skydive work out how to turn `MXEE` into `MX-427`.
+
+If it wants my mouse for half an hour, though, it can go back to its own desktop.
