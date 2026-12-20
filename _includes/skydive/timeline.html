@@ -1,0 +1,28 @@
+{% assign chase = site.data.skydive_trials.trials[1] %}
+<figure class="sd-figure sd-time" id="sd-time" hidden>
+  <div class="sd-clock">
+    <label for="sd-origin">{% if page.lang == 'zh' %}计时起点{% else %}Align at{% endif %}</label>
+    <select id="sd-origin">
+      <option value="start">{% if page.lang == 'zh' %}发起请求{% else %}Request{% endif %}</option>
+      <option value="hit">{% if page.lang == 'zh' %}首次命中{% else %}First hit{% endif %}</option>
+    </select>
+    <output for="sd-scrub" id="sd-elapsed" aria-live="off"></output>
+  </div>
+  <div class="sd-plot">
+    <div class="sd-lane sd-sky" data-times="{{ chase.skydive.hits_s | join: ',' }}">
+      <div class="sd-key"><b>Skydive</b><span></span><strong></strong></div>
+      <div class="sd-rail"></div>
+    </div>
+    <div class="sd-lane sd-cua" data-times="{{ chase.cua.hits_s | join: ',' }}">
+      <div class="sd-key"><b>CUA</b><span></span><strong></strong></div>
+      <div class="sd-rail"></div>
+    </div>
+    <div class="sd-axis" aria-hidden="true"></div>
+    <input id="sd-scrub" type="range" min="0" step="1" aria-label="{% if page.lang == 'zh' %}查看每次命中的时间{% else %}Inspect the hit times{% endif %}">
+  </div>
+  <div class="sd-transport">
+    <button type="button" id="sd-play"></button>
+    <button type="button" id="sd-split">{% if page.lang == 'zh' %}跳到 Skydive 第五次命中{% else %}Jump to Skydive’s fifth hit{% endif %}</button>
+  </div>
+  <figcaption>{% if page.lang == 'zh' %}每个圆点是窗口收到的一次正确点击。拖动滑块或切换计时起点，比较两边已经打中的靶数。{% else %}Each dot is a hit registered by the window. Scrub through the run or change the starting point to compare the hit counts.{% endif %}</figcaption>
+</figure>

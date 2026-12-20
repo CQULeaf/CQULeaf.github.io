@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:04.300 line:7% size:90%
+Left: Skydive via Freefall. Right: my usual CUA.
+The clocks start with each request.
+
+00:00:04.500 --> 00:00:11.900 line:7% size:90%
+Click green, then blue. The first side to finish freezes.
+
+00:00:12.250 --> 00:00:17.600 line:7% size:90%
+Hit five yellow targets. Each hit reveals the next target.
+
+00:00:17.950 --> 00:00:20.550 line:7% size:90%
+Skydive has hit all five. CUA has hit one.
+
+00:00:24.000 --> 00:00:29.000 line:7% size:90%
+CUA requests an updated screen after each click.
+
+00:00:30.000 --> 00:00:36.600 line:7% size:90%
+Both hit every target. Times are in seconds.
+
+00:00:37.000 --> 00:00:42.000 line:7% size:90%
+Choose the lowest latency with at least 90% success.
+
+00:00:42.200 --> 00:00:49.950 line:7% size:90%
+Name the report RUN-737 and attach only the curve.
+Both chose PINE at 92% and 38 ms.
+
+00:00:50.250 --> 00:00:54.600 line:7% size:90%
+Rank the three curves at the six-second mark.
+
+00:00:54.800 --> 00:00:57.850 line:7% size:90%
+Both got A, C, B in descending order.
+
+00:00:58.000 --> 00:01:02.600 line:7% size:90%
+Drag each part to its matching outline.
+
+00:01:02.700 --> 00:01:06.950 line:7% size:90%
+All three destinations were visible from the start.
+
+00:01:07.300 --> 00:01:13.400 line:7% size:90%
+Require at least 108 successes per seed and P95 ≤ 45 ms.
+Maximize total successes. Lower latency breaks a tie.
+
+00:01:13.500 --> 00:01:19.950 line:7% size:90%
+Both chose HALO, entered 355 and 92.4%,
+and checked the box to keep failed samples.
+
+00:01:20.200 --> 00:01:24.900 line:7% size:90%
+Extra demo with no clicks. Mark the highest
+and lowest curves at six seconds.
+
+00:01:25.000 --> 00:01:29.200 line:7% size:90%
+A is highest at 81. B is lowest at 32.
+
+00:01:29.400 --> 00:01:37.300 line:7% size:90%
+Each passed six tasks. Skydive took 24.78 s, CUA 65.61 s.
+Setup failures are outside these totals.

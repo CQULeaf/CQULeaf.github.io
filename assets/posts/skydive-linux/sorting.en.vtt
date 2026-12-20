@@ -1,0 +1,27 @@
+WEBVTT
+
+00:00:00.040 --> 00:00:02.000 line:7%
+A simulated sorting station on my main display.
+
+00:00:02.080 --> 00:00:05.000 line:7%
+Pick the fastest policy with success ≥ 92% and error ≤ 1.5 mm.
+
+00:00:05.100 --> 00:00:08.950 line:7%
+VEGA selected. Drag all three parts to the matching slots.
+
+00:00:09.000 --> 00:00:13.650 line:7%
+Enter the batch ID. The form briefly reads MXEE
+instead of MX-427.
+
+00:00:13.750 --> 00:00:18.200 line:7%
+Skydive clears the field and corrects the ID.
+
+00:00:18.250 --> 00:00:21.300 line:7%
+Three parts take 8.4 s. Record force only.
+Start the simulation.
+
+00:00:21.400 --> 00:00:25.200 line:7%
+The plot shows gripper contact force in newtons over time.
+
+00:00:25.300 --> 00:00:31.450 line:7%
+Skydive circles the global peak and labels it 24 N at 4.2 s.

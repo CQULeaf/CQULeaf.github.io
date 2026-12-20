@@ -1,0 +1,2 @@
+{%- assign n100 = include.number | times: 100 | round -%}
+{{- n100 | divided_by: 100 -}}.{{- n100 | modulo: 100 | prepend: "0" | slice: -2, 2 -}}

@@ -1,0 +1,46 @@
+{% assign zh_flow = false %}{% if page.lang == 'zh' %}{% assign zh_flow = true %}{% endif %}
+<figure class="sd-figure sd-flow">
+  <svg width="0" height="0" aria-hidden="true" class="sd-defs">
+    <defs>
+      <g id="sd-window">
+        <rect width="84" height="52" x="1" y="1" rx="5" stroke="currentColor" stroke-width="2" fill="none"/>
+        <path d="M2 11h82" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M8 6h1m5 0h1m5 0h1" stroke="currentColor" stroke-linecap="round" stroke-width="3"/>
+      </g>
+      <g id="sd-spot">
+        <circle r="8" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        <circle r="4" fill="currentColor"/>
+      </g>
+      <path id="sd-arrow" d="M0 0L3 17L7 12L12 18L15 15L10 10L17 9Z" fill="currentColor" stroke="var(--sd-paper)" stroke-linejoin="round" stroke-width="1.5"/>
+    </defs>
+  </svg>
+  <div class="sd-route sd-cua">
+    <div class="sd-route-label"><b>CUA</b><span>{% if zh_flow %}每次命中后再取一帧{% else %}A new snapshot after each hit{% endif %}</span></div>
+    <div class="sd-path" aria-hidden="true">
+      <svg viewBox="0 0 86 55"><use href="#sd-window"/><use href="#sd-spot" x="22" y="34"/></svg>
+      <span>{% if zh_flow %}看图{% else %}Inspect{% endif %}</span>
+      <svg viewBox="0 0 86 55"><use href="#sd-window"/><use href="#sd-spot" x="22" y="34"/><use href="#sd-arrow" x="23" y="34"/></svg>
+      <span>{% if zh_flow %}点击后再取图{% else %}Click, refresh{% endif %}</span>
+      <svg viewBox="0 0 86 55"><use href="#sd-window"/><use href="#sd-arrow" x="23" y="34"/><use href="#sd-spot" x="63" y="24"/></svg>
+    </div>
+  </div>
+  <div class="sd-route sd-sky">
+    <div class="sd-route-label"><b>Skydive</b><span>{% if zh_flow %}动作进行时，画面持续传入{% else %}Video keeps arriving during a move{% endif %}</span></div>
+    <div class="sd-strip" aria-hidden="true">
+      {% for n in (1..5) %}
+      <svg viewBox="0 0 86 55">
+        <use href="#sd-window"/>
+        {% if n < 4 %}<use href="#sd-spot" x="22" y="34"/>{% else %}<use href="#sd-spot" x="63" y="24"/>{% endif %}
+        {% case n %}
+        {% when 1 %}<use href="#sd-arrow" x="56" y="18"/>
+        {% when 2 %}<use href="#sd-arrow" x="36" y="26"/>
+        {% when 3 %}<use href="#sd-arrow" x="23" y="34"/>
+        {% when 4 %}<use href="#sd-arrow" x="40" y="29"/>
+        {% when 5 %}<use href="#sd-arrow" x="62" y="24"/>
+        {% endcase %}
+      </svg>
+      {% endfor %}
+    </div>
+  </div>
+  <figcaption>{% if zh_flow %}追靶时，画面怎样回到模型。图中只画出一次目标切换，间距不代表耗时。{% else %}How the model sees a target change in this task. Spacing is schematic. The measured intervals are plotted below.{% endif %}</figcaption>
+</figure>

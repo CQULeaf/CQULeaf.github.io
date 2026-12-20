@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-20",
+  "setup": "Ubuntu 24.04.5. GTK 3, 1280 x 720 isolated X11, one timed run per task per setup. Same instructions, seeds and data.",
+  "cua": "GPT-6.3 Astra via computer-use-linux 0.7.52. Start at first state request, includes model and tool round trips.",
+  "skydive": "Skydive via Freefall 0.13.2. Start at session launch, includes WebRTC connection.",
+  "clock": "Seconds from each start. first_s is the first task event received by the application. complete_s is application-confirmed completion. chapter_s is a video offset. Runs were recorded separately.",
+  "exclusions": "Setup, pre-task connection failures (HTTP 403), warm-up, ink demonstration and the separate primary-display demo are outside the six pairs.",
+  "trials": [
+    {
+      "zh": "依次点两个按钮",
+      "en": "Two buttons",
+      "chapter_s": 0.0,
+      "seed": 1785399730,
+      "cua": {
+        "passed": true,
+        "first_s": 4.388694,
+        "complete_s": 9.773325
+      },
+      "skydive": {
+        "passed": true,
+        "first_s": 2.79258,
+        "complete_s": 3.391975
+      }
+    },
+    {
+      "zh": "连续追五个靶",
+      "en": "Five targets",
+      "chapter_s": 12.2,
+      "seed": 2233014770,
+      "cua": {
+        "passed": true,
+        "first_s": 3.947964,
+        "complete_s": 22.340397,
+        "hits_s": [
+          3.947964,
+          8.353862,
+          12.795734,
+          16.896723,
+          22.340161
+        ]
+      },
+      "skydive": {
+        "passed": true,
+        "first_s": 2.933174,
+        "complete_s": 5.710897,
+        "hits_s": [
+          2.933174,
+          3.656181,
+          4.311086,
+          5.023997,
+          5.710717
+        ]
+      }
+    },
+    {
+      "zh": "筛选并跨窗填表",
+      "en": "Filter and fill",
+      "chapter_s": 36.967,
+      "seed": 500849622,
+      "cua": {
+        "passed": true,
+        "first_s": 4.747032,
+        "complete_s": 10.811565
+      },
+      "skydive": {
+        "passed": true,
+        "first_s": 2.95659,
+        "complete_s": 3.728021
+      }
+    },
+    {
+      "zh": "读图并排序",
+      "en": "Rank curves",
+      "chapter_s": 50.2,
+      "seed": 1824723785,
+      "cua": {
+        "passed": true,
+        "first_s": 4.912487,
+        "complete_s": 5.307652
+      },
+      "skydive": {
+        "passed": true,
+        "first_s": 2.835664,
+        "complete_s": 2.973919
+      }
+    },
+    {
+      "zh": "拖放三个图形",
+      "en": "Drag three shapes",
+      "chapter_s": 57.933,
+      "seed": 1815275609,
+      "cua": {
+        "passed": true,
+        "first_s": 4.540043,
+        "complete_s": 6.844048,
+        "drops_s": [
+          5.282004,
+          6.070962,
+          6.843537
+        ]
+      },
+      "skydive": {
+        "passed": true,
+        "first_s": 2.718079,
+        "complete_s": 4.577295,
+        "drops_s": [
+          2.929464,
+          3.721469,
+          4.577175
+        ]
+      }
+    },
+    {
+      "zh": "选策略算成功率",
+      "en": "Evaluate policies",
+      "chapter_s": 67.2,
+      "seed": 3964359465,
+      "cua": {
+        "passed": true,
+        "first_s": 4.779396,
+        "complete_s": 10.532335
+      },
+      "skydive": {
+        "passed": true,
+        "first_s": 2.705845,
+        "complete_s": 4.398465
+      }
+    }
+  ],
+  "total_s": {
+    "cua": 65.609322,
+    "skydive": 24.780572
+  }
+}

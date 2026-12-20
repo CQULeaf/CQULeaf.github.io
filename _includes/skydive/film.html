@@ -1,0 +1,24 @@
+{% assign film_name = include.clip %}
+{% assign film_src = "/assets/posts/skydive-linux/" | append: film_name %}
+<figure class="sd-figure sd-film" id="sd-{{ film_name }}">
+  <video controls playsinline preload="none" width="1920" height="1080" poster="{{ film_src }}.jpg" aria-describedby="sd-{{ film_name }}-caption">
+    <source src="{{ film_src }}.mp4" type="video/mp4">
+    <track kind="subtitles" label="English" srclang="en" src="{{ film_src }}.en.vtt"{% if page.lang == 'en' %} default{% endif %}>
+  </video>
+  <figcaption id="sd-{{ film_name }}-caption">
+    {% if film_name == 'comparison' %}
+      {% if page.lang == "zh" %}
+        左边是 Skydive，右边是 CUA。两段实录按各自请求发起的时刻对齐，原速播放，先完成的一侧定格。片尾的屏幕标注是单独演示。
+      {% else %}
+        Skydive on the left, CUA on the right. Separate recordings at normal speed, aligned at each request. The first side to finish freezes. The annotation at the end is a separate demo.
+      {% endif %}
+    {% else %}
+      {% if page.lang == "zh" %}
+        分拣台主屏实录。录像从倒计时最后两秒开始，约第 12 秒可以看到批次编号的变化。
+      {% else %}
+        The sorting station on my main display. The recording starts in the last two seconds of the countdown. Watch the batch ID around 00:12.
+      {% endif %}
+    {% endif %}
+    <a href="{{ film_src }}.mp4">{% if page.lang == "zh" %}查看原片{% else %}Open video{% endif %}</a>
+  </figcaption>
+</figure>

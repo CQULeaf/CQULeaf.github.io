@@ -1,0 +1,19 @@
+<div id="sd-lab" class="sd-lab" hidden>
+  <div class="sd-bar">
+    <b>MotionLab</b>
+    <select id="sd-task" aria-label="{% if page.lang == 'zh' %}选择练习{% else %}Choose an exercise{% endif %}">
+      {% for test in site.data.skydive_trials.trials %}
+        <option value="{{ forloop.index0 }}"{% if forloop.index == 2 %} selected{% endif %}>{{ forloop.index }}. {{ test[page.lang] }}</option>
+      {% endfor %}
+    </select>
+    <button type="button" id="sd-reset">{% if page.lang == 'zh' %}重来{% else %}Reset{% endif %}</button>
+  </div>
+  <div class="sd-instructions" id="sd-rules"></div>
+  <div id="sd-board" role="group" aria-describedby="sd-rules" aria-label="{% if page.lang == 'zh' %}练习区{% else %}Exercise area{% endif %}"></div>
+  <div class="sd-score">
+    <span id="sd-msg" role="status"></span>
+    <span id="sd-timer" role="timer">0.00 s</span>
+    <button type="button" id="sd-next" hidden>{% if page.lang == 'zh' %}下一题{% else %}Next{% endif %}</button>
+  </div>
+</div>
+<noscript>{% if page.lang == 'zh' %}互动练习需要 JavaScript。上方的表格和录像可以直接查看。{% else %}The exercises need JavaScript. The table and recordings above work without it.{% endif %}</noscript>

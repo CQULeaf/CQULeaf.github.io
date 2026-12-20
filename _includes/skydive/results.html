@@ -1,0 +1,43 @@
+{% assign sd_data = site.data.skydive_trials %}
+<figure class="sd-figure sd-results">
+  <div class="table-responsive">
+    <table class="three-line" aria-describedby="sd-method">
+      <thead>
+        <tr>
+          <th scope="col">{% if page.lang == 'zh' %}任务{% else %}Task{% endif %}</th>
+          <th scope="col">CUA (s)</th>
+          <th scope="col">Skydive (s)</th>
+          <th scope="col">{% if page.lang == 'zh' %}耗时比{% else %}Ratio{% endif %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for task in sd_data.trials %}
+          <tr>
+            <th scope="row"><a class="sd-seek" data-seconds="{{ task.chapter_s }}" href="/assets/posts/skydive-linux/comparison.mp4#t={{ task.chapter_s }}">{{ task[page.lang] }}</a></th>
+            {% assign ratio = task.cua.complete_s | divided_by: task.skydive.complete_s %}
+            <td>{% include skydive/decimal.html number=task.cua.complete_s %}</td>
+            <td>{% include skydive/decimal.html number=task.skydive.complete_s %}</td>
+            <td>{% include skydive/decimal.html number=ratio %}×</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row">{% if page.lang == 'zh' %}合计{% else %}Total{% endif %}</th>
+          <td>{{ sd_data.total_s.cua | round: 2 }}</td>
+          <td>{{ sd_data.total_s.skydive | round: 2 }}</td>
+          <td>{{ sd_data.total_s.cua | divided_by: sd_data.total_s.skydive | round: 2 }}×</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+  <figcaption id="sd-method">
+    {% if page.lang == 'zh' %}
+      点任务名回放。耗时比用 CUA 用时除以 Skydive 用时，按原始数据计算。
+      <a download="skydive-linux-timings.json" href="/assets/posts/skydive-linux/measurements.json">下载计时数据（JSON）</a>
+    {% else %}
+      Select a task to play that part of the video. Ratios use unrounded CUA time divided by Skydive time.
+      <a download="skydive-linux-timings.json" href="/assets/posts/skydive-linux/measurements.json">Download timings (JSON)</a>
+    {% endif %}
+  </figcaption>
+</figure>
