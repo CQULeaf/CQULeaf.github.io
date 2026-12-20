@@ -15,7 +15,7 @@
     </defs>
   </svg>
   <div class="sd-route sd-cua">
-    <div class="sd-route-label"><b>CUA</b><span>{% if zh_flow %}每次命中后再取一帧{% else %}A new snapshot after each hit{% endif %}</span></div>
+    <div class="sd-route-label"><b>CUA</b><span>{% if zh_flow %}点中一个，再截一次图{% else %}A new snapshot after each hit{% endif %}</span></div>
     <div class="sd-path" aria-hidden="true">
       <svg viewBox="0 0 86 55"><use href="#sd-window"/><use href="#sd-spot" x="22" y="34"/></svg>
       <span>{% if zh_flow %}看图{% else %}Inspect{% endif %}</span>
@@ -25,7 +25,7 @@
     </div>
   </div>
   <div class="sd-route sd-sky">
-    <div class="sd-route-label"><b>Skydive</b><span>{% if zh_flow %}动作进行时，画面持续传入{% else %}Video keeps arriving during a move{% endif %}</span></div>
+    <div class="sd-route-label"><b>Skydive</b><span>{% if zh_flow %}鼠标移动时也能看到新画面{% else %}Video keeps arriving during a move{% endif %}</span></div>
     <div class="sd-strip" aria-hidden="true">
       {% for n in (1..5) %}
       <svg viewBox="0 0 86 55">
@@ -42,5 +42,5 @@
       {% endfor %}
     </div>
   </div>
-  <figcaption>{% if zh_flow %}追靶时，画面怎样回到模型。图中只画出一次目标切换，间距不代表耗时。{% else %}How the model sees a target change in this task. Spacing is schematic. The measured intervals are plotted below.{% endif %}</figcaption>
+  <figcaption>{% if zh_flow %}同一个靶子换了位置，CUA 要再截一张图，Skydive 能直接看到它出现在右边。{% else %}How the model sees a target change in this task. Spacing is schematic. The measured intervals are plotted below.{% endif %}</figcaption>
 </figure>

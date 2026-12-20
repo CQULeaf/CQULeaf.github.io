@@ -8,13 +8,13 @@
   <figcaption id="sd-{{ film_name }}-caption">
     {% if film_name == 'comparison' %}
       {% if page.lang == "zh" %}
-        左边是 Skydive，右边是 CUA。两段实录按各自请求发起的时刻对齐，原速播放，先完成的一侧定格。片尾的屏幕标注是单独演示。
+        两段录像分开录制，按各自接到任务的时间对齐，原速播放。先做完的那边会停在最后一帧。
       {% else %}
         Skydive on the left, CUA on the right. Separate recordings at normal speed, aligned at each request. The first side to finish freezes. The annotation at the end is a separate demo.
       {% endif %}
     {% else %}
       {% if page.lang == "zh" %}
-        分拣台主屏实录。录像从倒计时最后两秒开始，约第 12 秒可以看到批次编号的变化。
+        录像从倒计时的最后两秒开始。看到第 12 秒，留意右边的批次编号。
       {% else %}
         The sorting station on my main display. The recording starts in the last two seconds of the countdown. Watch the batch ID around 00:12.
       {% endif %}
