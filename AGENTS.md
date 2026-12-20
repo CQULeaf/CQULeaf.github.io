@@ -9,7 +9,7 @@ This Jekyll repository serves the author's English-first website, portfolio and 
 - For shared wording and navigation, trace [site labels](_data/site-text.yml), `_config.yml` and their consumers. Assess site-wide impact before changing shared layout, configuration, analytics, comments or other integrations.
 - For build or preview issues, use [the local workflow](README.md#run-locally) and the relevant script. Leave generated output, local dependencies (`_site/`, `vendor/bundle/`, `.bundle/`, `.gem32/`) and archived material under `docs/archive/upstream-theme/` out of normal edits.
 
-Complete authorized local work, including changes to shared files when needed. A draft or preview request grants no permission to publish, push or change external services.
+Complete authorized local work, including changes to shared files when needed. For finished site changes, the user's standing authorization to push to `master` includes the normal GitHub Pages build and publication. Keep drafts and previews local unless the user asks to publish them. Changes to external service settings require separate authorization.
 
 ## LEAP Hand project pages
 
