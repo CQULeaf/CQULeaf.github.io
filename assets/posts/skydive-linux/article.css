@@ -47,7 +47,30 @@ body[data-theme="dark"] .sd-figure {
   border-radius: 5px;
 }
 .sd-film { scroll-margin-top: 5rem; }
+.sd-film video { scroll-margin-top: 4rem; }
 .sd-film video::cue { background: rgba(2,14,26,.94); color: white; }
+.blog-post a.sd-cue {
+  color: #155e9f;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+.sd-cue::before {
+  content: "";
+  display: inline-block;
+  border-left: .52em solid currentColor;
+  border-block: .34em solid transparent;
+  margin: 0 .28em 0 .2em;
+}
+.sd-cue:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.sd-film button.sd-back {
+  color: var(--sd-cua);
+  min-height: 2rem;
+  margin-left: .5em;
+  padding: .2em .55em;
+  white-space: nowrap;
+}
 .sd-figure button, .sd-figure select, .sd-lab button, .sd-lab select, .sd-lab input {
   font: inherit;
   line-height: 1.25;

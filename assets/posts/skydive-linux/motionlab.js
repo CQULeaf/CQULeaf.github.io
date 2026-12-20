@@ -8,18 +8,41 @@
   function connectVideos() {
     const film = byId('comparison').querySelector('video');
     const sorting = byId('sorting').querySelector('video');
-    const chapters = [...document.querySelectorAll('.sd-seek')];
+    const chapters = [...document.querySelectorAll('.sd-results .sd-seek')];
     film.addEventListener('play', () => sorting.pause());
     sorting.addEventListener('play', () => film.pause());
-    for (const link of chapters) {
+
+    // Keep real media-fragment URLs for new tabs and browsers without JS.
+    const players = new Map([film, sorting].map(video => [video.querySelector('source').src, video]));
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'sd-back';
+    back.textContent = local('返回刚才的段落', 'Back to reading');
+    for (const link of document.querySelectorAll('a.sd-cue, a.sd-seek')) {
+      const url = new URL(link.href);
+      const time = Number(url.hash.slice(3));
+      if (!url.hash.startsWith('#t=') || !Number.isFinite(time) || time < 0) continue;
+      url.hash = '';
+      const video = players.get(url.href);
+      if (!video || !video.canPlayType('video/mp4')) continue;
       link.addEventListener('click', e => {
-        if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        if (!film.canPlayType('video/mp4')) return;
+        if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
-        film.currentTime = Number(link.dataset.seconds);
-        film.play().catch(() => { /* Native controls remain available. */ });
-        film.focus({preventScroll: true});
-        film.scrollIntoView({block: 'center'});
+        video.currentTime = time;
+        video.play().catch(() => { /* Native controls remain available. */ });
+        video.focus({preventScroll: true});
+        video.scrollIntoView({block: 'center', behavior: 'instant'});
+        back.remove();
+        const rect = link.getBoundingClientRect();
+        if (rect.top < 72 || rect.bottom > innerHeight) {
+          video.closest('figure').querySelector('figcaption').append(back);
+          back.onclick = () => {
+            video.pause();
+            back.remove();
+            link.focus({preventScroll: true});
+            link.scrollIntoView({block: 'center', behavior: 'instant'});
+          };
+        }
       });
     }
     film.addEventListener('timeupdate', () => {
