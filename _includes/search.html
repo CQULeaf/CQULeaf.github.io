@@ -1,52 +1,33 @@
 {% if site.post_search %}
-{% assign current_lang = page.lang | default: 'en' %}
-{% assign t = site.data.site-text[current_lang] | default: site.data.site-text.en %}
-
-<div id="beautifuljekyll-search-overlay">
-
-  <div id="nav-search-exit" title="{{ t.search.exit }}">✕</div>
-  <input type="text" id="nav-search-input" placeholder="{{ t.search.placeholder }}">
-  <ul id="search-results-container"></ul>
-  
-  <script src="https://unpkg.com/simple-jekyll-search@latest/dest/simple-jekyll-search.min.js"></script>
-  <script>
-    var searchjson = [
-      {% assign first_result = true %}
-      {% for post in site.posts %}
-        {% if post.lang == current_lang %}
-          {% unless first_result %},{% endunless %}
-          {
-            "title": {% if post.title != "" %}{{ post.title | strip_html | jsonify }}{% else %}{{ post.excerpt | strip_html | strip | jsonify }}{% endif %},
-            "desc": {% if post.title != "" %}{{ post.title | strip_html | jsonify }}{% else %}{{ post.excerpt | strip_html | strip | jsonify }}{% endif %},
-            "category": {{ post.tags | join: ", " | jsonify }},
-            "url": {{ post.url | jsonify }},
-            "date": {{ post.date | date: "%B %e, %Y" | jsonify }}
-          }
-          {% assign first_result = false %}
+{% assign search_lang = include.lang | default: page.lang | default: 'en' %}
+{% assign labels = site.data.site-text[search_lang] %}
+<dialog id="beautifuljekyll-search-overlay" aria-label="{{ labels.nav.search }}">
+  <div class="search-controls">
+    <input type="text" id="nav-search-input" autocomplete="off" autofocus
+           aria-label="{{ labels.nav.search }}" placeholder="{{ labels.search.placeholder }}"
+           aria-controls="search-results-container">
+    <button type="button" id="nav-search-exit" aria-label="{{ labels.search.exit }}">✕</button>
+  </div>
+  <p id="search-empty" role="status" hidden>
+    {{ labels.search.empty }}
+    <a href="{{ nav_root | append: 'archive/' | relative_url }}">{{ labels.home.archive }}</a>
+  </p>
+  <ul id="search-results-container">
+    {%- assign entries = site.posts | concat: site.html_pages -%}
+    {%- for entry in entries -%}
+      {%- assign entry_lang = entry.lang | default: 'en' -%}
+      {%- if entry_lang != search_lang or entry.search_exclude or entry.title == nil -%}
+        {%- continue -%}
+      {%- endif -%}
+      {%- capture keywords -%}
+        {{ entry.subtitle | strip_html }} {{ entry.tags | join: ' ' }} {{ entry.date | date: '%B %e, %Y' }}
+        {% for tag in entry.tags %} {{ labels.tag_labels[tag] }} {% endfor %}
+        {% if entry.url == '/projects/' or entry.url == '/zh/projects/' %}
+          {% for project in site.data.projects %} {{ project.title[search_lang] }} {% endfor %}
         {% endif %}
-      {% endfor %}
-      {% for search_page in site.html_pages %}
-        {% assign page_lang = search_page.lang | default: 'en' %}
-        {% if page_lang == current_lang and search_page.search_exclude != true and search_page.title != "{title}" and search_page.title != "404 - Page not found" and search_page.title != "404 - 页面未找到" %}
-          {% unless first_result %},{% endunless %}
-          {
-            "title": {% if search_page.title != "" %}{{ search_page.title | strip_html | jsonify }}{% else %}{{ search_page.excerpt | strip_html | strip | jsonify }}{% endif %},
-            "desc": {% if search_page.title != "" %}{{ search_page.title | strip_html | jsonify }}{% else %}{{ search_page.excerpt | strip_html | strip | jsonify }}{% endif %},
-            "category": {% if search_page.tags %}{{ search_page.tags | join: ", " | jsonify }}{% else %}"page"{% endif %},
-            "url": {{ search_page.url | jsonify }},
-            "date": {{ search_page.date | date: "%B %e, %Y" | default: "January 1, 1970" | jsonify }}
-          }
-          {% assign first_result = false %}
-        {% endif %}
-      {% endfor %}
-    ];
-
-    var sjs = SimpleJekyllSearch({
-      searchInput: document.getElementById('nav-search-input'),
-      resultsContainer: document.getElementById('search-results-container'),
-      json: searchjson
-    });
-  </script>
-</div>
-
+      {%- endcapture -%}
+      <li hidden><a href="{{ entry.url | relative_url }}" data-keywords="{{ keywords | strip | escape }}">{{ entry.title | strip_html | escape }}</a></li>
+    {%- endfor -%}
+  </ul>
+</dialog>
 {% endif %}

@@ -1,18 +1,8 @@
-{% assign current_lang = page.lang | default: 'en' %}
+{% assign current_lang = include.lang | default: page.lang | default: 'en' %}
 {% assign t = site.data.site-text[current_lang] | default: site.data.site-text.en %}
 {% assign nav_root = '/' %}
 {% if current_lang == 'zh' %}
   {% assign nav_root = '/zh/' %}
-{% endif %}
-{% assign blog_path = '/' %}
-{% assign projects_path = '/projects/' %}
-{% assign about_path = '/aboutme/' %}
-{% assign resume_path = '/resume/' %}
-{% if current_lang == 'zh' %}
-  {% assign blog_path = '/zh/' %}
-  {% assign projects_path = '/zh/projects/' %}
-  {% assign about_path = '/zh/aboutme/' %}
-  {% assign resume_path = '/zh/resume/' %}
 {% endif %}
 {% assign language_target = page.translation_url %}
 {% if language_target == nil or language_target == '' %}
@@ -35,40 +25,45 @@
     <a class="navbar-brand" href="{{ nav_root | absolute_url }}">{{ t.site_title }}</a>
   {%- endif -%}
 
-  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+  <button hidden class="navbar-toggler" type="button" aria-controls="main-navbar" aria-expanded="false" aria-label="{{ t.nav.toggle }}">
     <span class="navbar-toggler-icon"></span>
   </button>
 
-  <div class="collapse navbar-collapse" id="main-navbar">
+  <div class="navbar-collapse" id="main-navbar">
     <ul class="navbar-nav ml-auto">
       <li class="nav-item">
-        <a class="nav-link" href="{{ blog_path | relative_url }}">{{ t.nav.blog }}</a>
+        <a class="nav-link" href="{{ nav_root | relative_url }}">{{ t.nav.blog }}</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="{{ projects_path | relative_url }}">{{ t.nav.projects }}</a>
+        <a class="nav-link" href="{{ nav_root | append: 'projects/' | relative_url }}">{{ t.nav.projects }}</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="{{ about_path | relative_url }}">{{ t.nav.about }}</a>
+        <a class="nav-link" href="{{ nav_root | append: 'aboutme/' | relative_url }}">{{ t.nav.about }}</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="{{ resume_path | relative_url }}">{{ t.nav.resume }}</a>
+        <a class="nav-link" href="{{ nav_root | append: 'resume/' | relative_url }}">{{ t.nav.resume }}</a>
       </li>
       {% if site.post_search %}
-        <li class="nav-item">
-          <a class="nav-link" id="nav-search-link" href="#" title="{{ t.nav.search }}">
-            <span id="nav-search-icon" class="fa fa-search"></span>
+        <li class="nav-item" hidden>
+          <button type="button" class="nav-link" id="nav-search-link" aria-label="{{ t.nav.search }}" aria-haspopup="dialog" title="{{ t.nav.search }}">
+            <svg id="nav-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+              <circle cx="10" cy="10" r="7"></circle><path d="M15 15l7 7"></path>
+            </svg>
             <span id="nav-search-text">{{ t.nav.search }}</span>
-          </a>
+          </button>
         </li>
       {%- endif -%}
 
-      <li class="nav-item">
-        <a class="nav-link theme-toggle" id="theme-toggle" href="#" title="{{ t.nav.toggle_theme }}" onclick="BeautifulJekyllJS.toggleTheme(); return false;">
-          <span id="theme-icon" class="fa fa-moon"></span>
-        </a>
+      <li class="nav-item" hidden>
+        <button type="button" class="nav-link theme-toggle" id="theme-toggle" aria-label="{{ t.nav.toggle_theme }}" title="{{ t.nav.toggle_theme }}">
+          <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path class="moon" d="M20 16A10 10 0 0 1 8 3a10 10 0 1 0 12 13Z"></path>
+            <g class="sun"><circle cx="12" cy="12" r="5"></circle><path stroke="currentColor" stroke-width="2" d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"></path></g>
+          </svg>
+        </button>
       </li>
       <li class="nav-item">
-        <a class="nav-link language-toggle" id="language-toggle" href="{{ language_target | relative_url }}" title="{{ t.nav.toggle_language }}" aria-label="{{ t.nav.toggle_language }}" data-language-target="{% if current_lang == 'zh' %}en{% else %}zh{% endif %}">
+        <a class="nav-link language-toggle" id="language-toggle" href="{{ language_target | relative_url }}" title="{{ t.nav.toggle_language }}" aria-label="{{ t.nav.toggle_language }}">
           <span class="language-toggle-label" lang="en">{{ language_target_code }}</span>
         </a>
       </li>
@@ -85,7 +80,7 @@
     <div class="avatar-container">
       <div class="avatar-img-border">
         <a href="{{ nav_root | absolute_url }}">
-          <img alt="Navigation bar avatar" class="avatar-img" src="{{ site.avatar | relative_url }}" />
+          <img alt="{{ t.site_title }}" class="avatar-img" src="{{ site.avatar | relative_url }}" />
         </a>
       </div>
     </div>
@@ -93,4 +88,4 @@
 
 </nav>
 
-{% include search.html %}
+{% include search.html lang=current_lang %}

@@ -3,6 +3,7 @@ en:
   site_name: "My Self-built Website"
   nav:
     blog: "Blog"
+    toggle: "Toggle navigation"
     projects: "Projects"
     about: "About Me"
     resume: "Resume"
@@ -62,6 +63,7 @@ en:
   search:
     exit: "Exit search"
     placeholder: "Search"
+    empty: "No matches. Try another word or browse the archive."
   contact:
     header: "Quick Message Channel"
     subheader: "I WILL REPLY ASAP"
@@ -74,12 +76,11 @@ en:
   error_404:
     title: "404 - Page Not Found"
     heading: "Page Not Found"
-    message: "Oops! The page you're looking for doesn't exist or may have been moved. Don't worry, let's get you back on track."
+    message: "This page may have moved, or the address may be incorrect."
     back_home: "Back to Home"
     view_projects: "View Projects"
-    search_hint: "Or try searching for what you need:"
     search_placeholder: "Search..."
-    quick_links: "You might find these helpful:"
+    quick_links: "Other pages"
     about: "About Me"
     resume: "Resume"
   tag_labels:
@@ -98,6 +99,7 @@ zh:
   site_name: "我的个人网站"
   nav:
     blog: "博客"
+    toggle: "切换导航"
     projects: "项目"
     about: "关于我"
     resume: "简历"
@@ -157,6 +159,7 @@ zh:
   search:
     exit: "退出搜索"
     placeholder: "搜索"
+    empty: "没有找到相关内容。请换个关键词，或浏览归档。"
   contact:
     header: "快速留言通道"
     subheader: "我会尽快回复你"
@@ -169,12 +172,11 @@ zh:
   error_404:
     title: "404 - 页面未找到"
     heading: "页面不存在"
-    message: "抱歉，你访问的页面不存在，或者已经被移动。别担心，我们来带你回到正确的轨道。"
+    message: "这个页面可能已移动，请检查网址，或从下方入口继续浏览。"
     back_home: "返回首页"
     view_projects: "查看项目"
-    search_hint: "或者试试搜索你需要的内容："
     search_placeholder: "搜索……"
-    quick_links: "你也许会觉得这些页面有帮助："
+    quick_links: "其他页面"
     about: "关于我"
     resume: "简历"
   tag_labels:

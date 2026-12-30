@@ -2,8 +2,9 @@
 layout: default
 lang: en
 language: en
-translation_url: /zh/
-title: 404
+search_exclude: true
+sitemap: false
+title: "404 - Page Not Found"
 permalink: /404.html
 ---
 
@@ -18,6 +19,7 @@ permalink: /404.html
 
   .error-content {
     text-align: center;
+    width: 100%;
     max-width: 600px;
   }
 
@@ -79,7 +81,7 @@ permalink: /404.html
   }
 
   .error-btn-primary {
-    background-color: #008AFF;
+    background-color: #0069c2;
     color: #fff;
     border: 2px solid #008AFF;
   }
@@ -111,7 +113,7 @@ permalink: /404.html
 
   .error-search p {
     font-size: 0.9rem;
-    color: #888;
+    color: #666;
     margin-bottom: 1rem;
   }
 
@@ -131,6 +133,7 @@ permalink: /404.html
 
   .search-box input {
     flex: 1;
+    min-width: 0;
     padding: 0.75rem 1rem;
     font-size: 1rem;
     border: none;
@@ -140,7 +143,7 @@ permalink: /404.html
 
   .search-box button {
     padding: 0.75rem 1.25rem;
-    background-color: #008AFF;
+    background-color: #0069c2;
     border: none;
     color: #fff;
     cursor: pointer;
@@ -157,7 +160,7 @@ permalink: /404.html
 
   .quick-links p {
     font-size: 0.85rem;
-    color: #888;
+    color: #666;
     margin-bottom: 0.75rem;
   }
 
@@ -198,98 +201,57 @@ permalink: /404.html
       justify-content: center;
     }
   }
+  [data-theme="dark"] .error-content h2,
+  [data-theme="dark"] .error-content p {
+    color: inherit;
+  }
+  body[data-theme="dark"] .error-btn-primary {
+    color: #fff !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .error-illustration { animation: none; }
+  }
 </style>
 
 <div class="error-page">
   <div class="error-content">
-    <img src="{{ '/assets/img/404-illustration.png' | relative_url }}" alt="404 Illustration" class="error-illustration">
-
+    <img src="{{ '/assets/img/404-illustration.png' | relative_url }}" alt="" class="error-illustration">
     <h1 class="error-code">404</h1>
-    <div class="error-copy" data-lang="en">
-      <h2 class="error-title">Page Not Found</h2>
-      <p class="error-message">
-        Oops! The page you're looking for doesn't exist or may have been moved.
-        Don't worry, let's get you back on track.
-      </p>
-
-      <div class="error-actions">
-        <a href="{{ '/' | relative_url }}" class="error-btn error-btn-primary">
-          <i class="fas fa-home"></i>
-          Back to Home
-        </a>
-        <a href="{{ '/projects' | relative_url }}" class="error-btn error-btn-secondary">
-          <i class="fas fa-folder-open"></i>
-          View Projects
-        </a>
+    {% assign languages = 'en,zh' | split: ',' %}
+    {% for lang in languages %}
+      {% assign copy = site.data.site-text[lang] %}
+      {% assign root = '/' %}
+      {% if lang == 'zh' %}{% assign root = '/zh/' %}{% endif %}
+      <div class="error-copy" lang="{{ lang }}"{% if lang == 'zh' %} hidden{% endif %}>
+        <h2 class="error-title">{{ copy.error_404.heading }}</h2>
+        <p class="error-message">{{ copy.error_404.message }}</p>
+        <div class="error-actions">
+          <a href="{{ root | relative_url }}" class="error-btn error-btn-primary">{{ copy.error_404.back_home }}</a>
+          <a href="{{ root | append: 'projects/' | relative_url }}" class="error-btn error-btn-secondary">{{ copy.error_404.view_projects }}</a>
+        </div>
+        {% if site.post_search %}
+          <div class="error-search" hidden>
+            <form class="search-box" role="search" action="{{ root | append: 'archive/' | relative_url }}">
+              <input type="search" name="q" placeholder="{{ copy.error_404.search_placeholder }}" aria-label="{{ copy.nav.search }}" required>
+              <button type="submit" aria-haspopup="dialog">{{ copy.nav.search }}</button>
+            </form>
+          </div>
+        {% endif %}
+        <div class="quick-links">
+          <p>{{ copy.error_404.quick_links }}</p>
+          <a href="{{ root | append: 'archive/' | relative_url }}">{{ copy.home.archive }}</a>
+          <a href="{{ root | append: 'tags/' | relative_url }}">{{ copy.tags_page.browse_tags }}</a>
+          <a href="{{ root | append: 'aboutme/' | relative_url }}">{{ copy.nav.about }}</a>
+          <a href="{{ root | append: 'resume/' | relative_url }}">{{ copy.nav.resume }}</a>
+        </div>
       </div>
-
-      <div class="error-search">
-        <p>Or try searching for what you need:</p>
-        <form action="{{ '/search' | relative_url }}" method="get" class="search-box">
-          <input type="text" name="q" placeholder="Search..." aria-label="Search">
-          <button type="submit">
-            <i class="fas fa-search"></i>
-          </button>
-        </form>
-      </div>
-
-      <div class="quick-links">
-        <p>You might find these helpful:</p>
-        <a href="{{ '/aboutme' | relative_url }}">About Me</a>
-        <a href="{{ '/resume' | relative_url }}">Resume</a>
-        <a href="{{ '/tags' | relative_url }}">Browse Tags</a>
-      </div>
-    </div>
-
-    <div class="error-copy" data-lang="zh" style="display:none;">
-      <h2 class="error-title">页面不存在</h2>
-      <p class="error-message">
-        抱歉，你访问的页面不存在，或者已经被移动了。
-        别担心，我们来带你回到正确的轨道。
-      </p>
-
-      <div class="error-actions">
-        <a href="{{ '/zh/' | relative_url }}" class="error-btn error-btn-primary">
-          <i class="fas fa-home"></i>
-          返回首页
-        </a>
-        <a href="{{ '/zh/projects/' | relative_url }}" class="error-btn error-btn-secondary">
-          <i class="fas fa-folder-open"></i>
-          查看项目
-        </a>
-      </div>
-
-      <div class="error-search">
-        <p>或者试试搜索你需要的内容：</p>
-        <form action="{{ '/search' | relative_url }}" method="get" class="search-box">
-          <input type="text" name="q" placeholder="搜索……" aria-label="搜索">
-          <button type="submit">
-            <i class="fas fa-search"></i>
-          </button>
-        </form>
-      </div>
-
-      <div class="quick-links">
-        <p>你也许会觉得这些页面有帮助：</p>
-        <a href="{{ '/zh/aboutme/' | relative_url }}">关于我</a>
-        <a href="{{ '/zh/resume/' | relative_url }}">简历</a>
-        <a href="{{ '/zh/tags/' | relative_url }}">浏览标签</a>
-      </div>
-    </div>
+    {% endfor %}
+    <noscript><a href="{{ '/zh/' | relative_url }}" lang="zh">返回中文首页</a></noscript>
   </div>
 </div>
 
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    var preferredLanguage = localStorage.getItem('language');
-    var currentLanguage = preferredLanguage === 'zh' || window.location.pathname.indexOf('/zh/') === 0 ? 'zh' : 'en';
-
-    document.querySelectorAll('.error-copy').forEach(function(block) {
-      block.style.display = block.getAttribute('data-lang') === currentLanguage ? '' : 'none';
-    });
-
-    if (currentLanguage === 'zh') {
-      document.documentElement.lang = 'zh-CN';
-    }
-  });
-</script>
+<!-- GitHub Pages serves a single 404 document for both language trees. -->
+<template id="error-zh" data-title="{{ site.data.site-text.zh.error_404.title }} | {{ site.data.site-text.zh.site_title }}">
+  {% include nav.html lang="zh" %}
+  {% include footer.html lang="zh" %}
+</template>

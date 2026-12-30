@@ -1,207 +1,171 @@
-// Dean Attali / Beautiful Jekyll 2023
+// Beautiful Jekyll / Dean Attali 2023
+// Loaded after the page markup, before optional integrations.
+(function () {
+  'use strict';
 
-let BeautifulJekyllJS = {
-
-  bigImgEl : null,
-  numImgs : null,
-
-  init : function() {
-    setTimeout(BeautifulJekyllJS.initNavbar, 10);
-
-    // Shorten the navbar after scrolling a little bit down
-    $(window).scroll(function() {
-        if ($(".navbar").offset().top > 50) {
-            $(".navbar").addClass("top-nav-short");
-        } else {
-            $(".navbar").removeClass("top-nav-short");
-        }
-    });
-
-    // On mobile, hide the avatar when expanding the navbar menu
-    $('#main-navbar').on('show.bs.collapse', function () {
-      $(".navbar").addClass("top-nav-expanded");
-    });
-    $('#main-navbar').on('hidden.bs.collapse', function () {
-      $(".navbar").removeClass("top-nav-expanded");
-    });
-
-    // show the big header image
-    BeautifulJekyllJS.initImgs();
-
-    BeautifulJekyllJS.initSearch();
-
-    BeautifulJekyllJS.initThemeToggle();
-    BeautifulJekyllJS.initLanguageToggle();
-  },
-
-  initNavbar : function() {
-    // Set the navbar-dark/light class based on its background color
-    const rgb = $('.navbar').css("background-color").replace(/[^\d,]/g,'').split(",");
-    const brightness = Math.round(( // http://www.w3.org/TR/AERT#color-contrast
-      parseInt(rgb[0]) * 299 +
-      parseInt(rgb[1]) * 587 +
-      parseInt(rgb[2]) * 114
-    ) / 1000);
-    if (brightness <= 125) {
-      $(".navbar").removeClass("navbar-light").addClass("navbar-dark");
-    } else {
-      $(".navbar").removeClass("navbar-dark").addClass("navbar-light");
-    }
-  },
-
-  initImgs : function() {
-    // If the page was large images to randomly select from, choose an image
-    if ($("#header-big-imgs").length > 0) {
-      BeautifulJekyllJS.bigImgEl = $("#header-big-imgs");
-      BeautifulJekyllJS.numImgs = BeautifulJekyllJS.bigImgEl.attr("data-num-img");
-
-      // 2fc73a3a967e97599c9763d05e564189
-      // set an initial image
-      const imgInfo = BeautifulJekyllJS.getImgInfo();
-      const src = imgInfo.src;
-      const desc = imgInfo.desc;
-      BeautifulJekyllJS.setImg(src, desc);
-
-      // For better UX, prefetch the next image so that it will already be loaded when we want to show it
-      const getNextImg = function() {
-        const imgInfo = BeautifulJekyllJS.getImgInfo();
-        const src = imgInfo.src;
-        const desc = imgInfo.desc;
-
-        const prefetchImg = new Image();
-        prefetchImg.src = src;
-        // if I want to do something once the image is ready: `prefetchImg.onload = function(){}`
-
-        setTimeout(function(){
-          const img = $("<div></div>").addClass("big-img-transition").css("background-image", 'url(' + src + ')');
-          $(".intro-header.big-img").prepend(img);
-          setTimeout(function(){ img.css("opacity", "1"); }, 50);
-
-          // after the animation of fading in the new image is done, prefetch the next one
-          //img.one("transitioned webkitTransitionEnd oTransitionEnd MSTransitionEnd", function(){
-          setTimeout(function() {
-            BeautifulJekyllJS.setImg(src, desc);
-            img.remove();
-            getNextImg();
-          }, 1000);
-          //});
-        }, 6000);
-      };
-
-      // If there are multiple images, cycle through them
-      if (BeautifulJekyllJS.numImgs > 1) {
-        getNextImg();
-      }
-    }
-  },
-
-  getImgInfo : function() {
-    const randNum = Math.floor((Math.random() * BeautifulJekyllJS.numImgs) + 1);
-    const src = BeautifulJekyllJS.bigImgEl.attr("data-img-src-" + randNum);
-    const desc = BeautifulJekyllJS.bigImgEl.attr("data-img-desc-" + randNum);
-
-    return {
-      src : src,
-      desc : desc
-    }
-  },
-
-  setImg : function(src, desc) {
-    $(".intro-header.big-img").css("background-image", 'url(' + src + ')');
-    if (typeof desc !== typeof undefined && desc !== false) {
-      $(".img-desc").text(desc).show();
-    } else {
-      $(".img-desc").hide();
-    }
-  },
-
-  initSearch : function() {
-    if (!document.getElementById("beautifuljekyll-search-overlay")) {
-      return;
-    }
-
-    $("#nav-search-link").click(function(e) {
-      e.preventDefault();
-      $("#beautifuljekyll-search-overlay").show();
-      $("#nav-search-input").focus().select();
-      $("body").addClass("overflow-hidden");
-    });
-    $("#nav-search-exit").click(function(e) {
-      e.preventDefault();
-      $("#beautifuljekyll-search-overlay").hide();
-      $("body").removeClass("overflow-hidden");
-    });
-    $(document).on('keyup', function(e) {
-      if (e.key == "Escape") {
-        $("#beautifuljekyll-search-overlay").hide();
-        $("body").removeClass("overflow-hidden");
-      }
-    });
-  },
-
-  initThemeToggle : function() {
-    // Apply saved theme on load
-    const savedTheme = localStorage.getItem("theme") || "light";
-    BeautifulJekyllJS.setTheme(savedTheme);
-  },
-
-  toggleTheme : function() {
-    const currentTheme = document.body.getAttribute("data-theme") === "dark" ? "dark" : "light";
-    const nextTheme = currentTheme === "dark" ? "light" : "dark";
-    BeautifulJekyllJS.setTheme(nextTheme);
-    localStorage.setItem("theme", nextTheme);
-  },
-
-  initLanguageToggle : function() {
-    const currentLang = document.body.getAttribute("data-current-lang") || "en";
-    localStorage.setItem("language", currentLang);
-
-    const languageToggle = document.getElementById("language-toggle");
-    if (!languageToggle) {
-      return;
-    }
-
-    languageToggle.addEventListener("click", function() {
-      const targetLang = languageToggle.getAttribute("data-language-target");
-      if (targetLang) {
-        localStorage.setItem("language", targetLang);
-      }
-    });
-  },
-
-  setTheme : function(theme) {
-    document.body.setAttribute("data-theme", theme);
-    document.querySelectorAll(".navbar-custom").forEach(function(nav) {
-      nav.setAttribute("data-theme", theme);
-    });
-    const themeIcon = document.getElementById("theme-icon");
-    if (themeIcon) {
-      themeIcon.className = theme === "dark" ? "fa fa-sun" : "fa fa-moon";
-    }
-    document.querySelectorAll("iframe.giscus-frame").forEach(function(frame) {
-      frame.contentWindow.postMessage(
-        { giscus: { setConfig: { theme: theme } } },
-        "https://giscus.app"
-      );
-    });
-  }
-};
-
-// 2fc73a3a967e97599c9763d05e564189
-
-document.addEventListener('DOMContentLoaded', BeautifulJekyllJS.init);
-
-// Apply saved theme on load (for pages that don't use the inline onclick)
-(function() {
-  const savedTheme = localStorage.getItem("theme");
-  if (savedTheme) {
-    document.body.setAttribute("data-theme", savedTheme);
-    document.querySelectorAll(".navbar-custom").forEach(function(nav) {
-      nav.setAttribute("data-theme", savedTheme);
-    });
-    const themeIcon = document.getElementById("theme-icon");
-    if (themeIcon) {
-      themeIcon.className = savedTheme === "dark" ? "fa fa-sun" : "fa fa-moon";
+  function remember(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      // Preferences still apply for this page when storage is unavailable.
     }
   }
+
+  // A translated error must also use the corresponding navigation and search index.
+  const translated = document.getElementById('error-zh');
+  if (translated) {
+    let chinese = location.pathname.startsWith('/zh/');
+    try {
+      chinese = chinese || localStorage.getItem('language') === 'zh';
+    } catch {
+      // Keep the language from the path.
+    }
+    if (chinese) {
+      document.documentElement.lang = 'zh-CN';
+      document.title = translated.dataset.title;
+      document.body.dataset.currentLang = 'zh';
+      document.querySelector('.error-copy[lang="en"]').hidden = true;
+      document.querySelector('.error-copy[lang="zh"]').hidden = false;
+      for (const selector of ['nav.navbar-custom', '#beautifuljekyll-search-overlay', 'footer']) {
+        const replacement = translated.content.querySelector(selector);
+        if (replacement) document.querySelector(selector).replaceWith(replacement);
+      }
+    }
+    translated.remove();
+  } else {
+    remember('language', document.body.dataset.currentLang);
+  }
+
+  const nav = document.querySelector('.navbar-custom');
+  const menu = document.getElementById('main-navbar');
+  const toggle = nav.querySelector('.navbar-toggler');
+  function setMenu(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('top-nav-expanded', open);
+    menu.classList.toggle('show', open);
+  }
+  toggle.addEventListener('click', () => setMenu(!menu.classList.contains('show')));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.classList.contains('show') && !document.querySelector('dialog[open]')) {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener('click', (event) => {
+    if (menu.classList.contains('show') && !nav.contains(event.target)) setMenu(false);
+  });
+  window.matchMedia('(min-width: 1200px)').addEventListener('change', () => setMenu(false));
+  toggle.hidden = false;
+  menu.classList.add('collapse');
+  nav.classList.add('nav-ready');
+  const resizeNav = () => nav.classList.toggle('top-nav-short', window.scrollY > 50);
+  window.addEventListener('scroll', resizeNav, { passive: true });
+  resizeNav();
+
+  const themeButton = document.getElementById('theme-toggle');
+  function applyTheme(theme) {
+    document.body.dataset.theme = theme;
+    nav.dataset.theme = theme;
+    nav.classList.toggle('navbar-dark', theme === 'dark');
+    nav.classList.toggle('navbar-light', theme === 'light');
+    themeButton.setAttribute('aria-pressed', String(theme === 'dark'));
+  }
+  applyTheme(document.body.dataset.theme || 'light');
+  themeButton.addEventListener('click', () => {
+    const theme = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(theme);
+    remember('theme', theme);
+    document.querySelectorAll('iframe.giscus-frame').forEach(frame => {
+      frame.contentWindow.postMessage({ giscus: { setConfig: { theme } } }, 'https://giscus.app');
+    });
+  });
+  themeButton.parentElement.hidden = false;
+
+  const dialog = document.getElementById('beautifuljekyll-search-overlay');
+  if (dialog && typeof dialog.showModal === 'function') {
+    const searchButton = document.getElementById('nav-search-link');
+    const input = document.getElementById('nav-search-input');
+    const empty = document.getElementById('search-empty');
+    const results = document.getElementById('search-results-container');
+    const entries = Array.from(results.querySelectorAll('a'), link => ({
+      item: link.parentElement,
+      text: [link.textContent, link.dataset.keywords, link.getAttribute('href')].join(' ').toLowerCase()
+    }));
+    let returnFocus;
+
+    function search() {
+      const query = input.value.trim().toLowerCase();
+      let count = 0;
+      for (const { item, text } of entries) {
+        item.hidden = !query || !text.includes(query);
+        if (!item.hidden) count++;
+      }
+      empty.hidden = !query || count > 0;
+      results.scrollTop = 0;
+    }
+    function openSearch(trigger, query) {
+      returnFocus = menu.classList.contains('show') ? toggle : trigger;
+      setMenu(false);
+      input.value = query;
+      search();
+      dialog.showModal();
+      document.body.classList.add('overflow-hidden');
+      input.focus();
+      input.select();
+    }
+
+    input.addEventListener('input', search);
+    searchButton.addEventListener('click', () => openSearch(searchButton, ''));
+    searchButton.parentElement.hidden = false;
+    document.getElementById('nav-search-exit').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+      document.body.classList.remove('overflow-hidden');
+      returnFocus.focus({ preventScroll: true });
+    });
+    const errorForm = document.querySelector('.error-copy:not([hidden]) .search-box');
+    if (errorForm) {
+      const field = errorForm.elements.q;
+      errorForm.addEventListener('submit', event => {
+        event.preventDefault();
+        openSearch(field, field.value);
+      });
+      errorForm.parentElement.hidden = false;
+    }
+  }
+
+  // The first photograph and caption are already in the HTML.
+  const images = document.getElementById('header-big-imgs');
+  if (!images || images.dataset.numImg < 2) return;
+  const count = Number(images.dataset.numImg);
+  const header = document.querySelector('.intro-header.big-img');
+  const caption = header.querySelector('.img-desc');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const visible = () => !document.hidden && !reducedMotion.matches && header.getBoundingClientRect().bottom > 0;
+  let current = 1;
+  let loading = false;
+
+  function rotate() {
+    if (loading || !visible()) return;
+    loading = true;
+    const next = (current + Math.floor(Math.random() * (count - 1))) % count + 1;
+    const photo = new Image();
+    photo.onerror = () => { loading = false; };
+    photo.onload = () => {
+      loading = false;
+      if (!visible()) return;
+      const layer = document.createElement('div');
+      layer.className = 'big-img-transition';
+      layer.style.backgroundImage = 'url("' + photo.src + '")';
+      header.prepend(layer);
+      requestAnimationFrame(() => requestAnimationFrame(() => { layer.style.opacity = '1'; }));
+      setTimeout(() => {
+        header.style.backgroundImage = layer.style.backgroundImage;
+        caption.textContent = images.getAttribute('data-img-desc-' + next) || '';
+        layer.remove();
+        current = next;
+      }, 1050);
+    };
+    photo.src = images.getAttribute('data-img-src-' + next);
+  }
+  setInterval(rotate, 7000);
 })();
