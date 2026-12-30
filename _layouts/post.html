@@ -80,10 +80,6 @@ layout: base
             {% endif %}
             <a href="{{ tags_root | relative_url }}#{{- tag -}}">{{ tag_labels[tag] | default: tag }}</a>
           {% endfor %}
-          <span class="view-count-wrapper">
-            <i class="fas fa-eye"></i>
-            <span class="view-count" style="display: none;">0</span>
-          </span>
         </div>
       {% endif %}
 

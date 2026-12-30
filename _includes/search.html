@@ -27,7 +27,7 @@
       {% endfor %}
       {% for search_page in site.html_pages %}
         {% assign page_lang = search_page.lang | default: 'en' %}
-        {% if page_lang == current_lang and search_page.title != "{title}" and search_page.title != "404 - Page not found" and search_page.title != "404 - 页面未找到" %}
+        {% if page_lang == current_lang and search_page.search_exclude != true and search_page.title != "{title}" and search_page.title != "404 - Page not found" and search_page.title != "404 - 页面未找到" %}
           {% unless first_result %},{% endunless %}
           {
             "title": {% if search_page.title != "" %}{{ search_page.title | strip_html | jsonify }}{% else %}{{ search_page.excerpt | strip_html | strip | jsonify }}{% endif %},

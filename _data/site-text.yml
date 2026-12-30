@@ -13,7 +13,6 @@ en:
     title: "Hi, I'm Xuhang Ye"
     subtitle: "CS Student / Passionate Learner / Open-Source Developer"
     all_posts: "All posts"
-    most_popular: "Most Popular"
     archive: "Archive"
     index: "Index"
     posted_on: "Posted on"
@@ -40,13 +39,6 @@ en:
     title: "Archive"
     subtitle: "All posts organized by date"
     posts_suffix: "posts"
-  popular_page:
-    title: "Most Popular"
-    subtitle: "Most viewed posts"
-    intro: "Browse the most popular posts on this blog, ranked by view count."
-    loading: "Loading posts..."
-    no_posts: "No posts found."
-    views: "views"
   tags_page:
     title: "Tag Index"
     browse_tags: "Browse Tags"
@@ -116,7 +108,6 @@ zh:
     title: "你好，我是叶旭航"
     subtitle: "计算机学生 / 热爱学习 / 开源开发者"
     all_posts: "全部文章"
-    most_popular: "热门文章"
     archive: "归档"
     index: "标签索引"
     posted_on: "发布于"
@@ -143,13 +134,6 @@ zh:
     title: "归档"
     subtitle: "按时间整理的全部文章"
     posts_suffix: "篇文章"
-  popular_page:
-    title: "热门文章"
-    subtitle: "浏览量最高的文章"
-    intro: "这里展示博客中最受欢迎的文章，按浏览量排序。"
-    loading: "正在加载文章..."
-    no_posts: "暂无文章。"
-    views: "次浏览"
   tags_page:
     title: "标签索引"
     browse_tags: "浏览标签"

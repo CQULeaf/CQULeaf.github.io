@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="{{ page.language }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="{{ page.destination | absolute_url }}">
+    <meta http-equiv="refresh" content="0; url={{ page.destination | relative_url }}">
+    <title>{{ site.data.site-text[page.lang].home.all_posts }}</title>
+  </head>
+  <body>
+    <a href="{{ page.destination | relative_url }}">{{ site.data.site-text[page.lang].home.all_posts }}</a>
+  </body>
+</html>
