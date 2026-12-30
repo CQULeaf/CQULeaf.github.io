@@ -82,6 +82,13 @@
   scroll-margin-top: 6rem;
 }
 
+/* Avoid extra line breaks from wide fallback glyphs while Pagella loads. */
+#posts-list:lang(en) {
+  --site-font: "TeX Gyre Pagella", "Palatino Linotype", Palatino, "Book Antiqua",
+    "Times New Roman", "Liberation Serif", serif;
+  font-family: var(--site-font);
+}
+
 [data-theme="dark"] #posts-list {
   --date-color: #a6bacc;
   --rule-color: #424a50;
