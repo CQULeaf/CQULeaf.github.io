@@ -264,10 +264,8 @@ home_posts_per_page: 6
 
 kramdown:
   input: GFM
-  syntax_highlighter: prism
-  syntax_highlighter_opts:
-    prismjs_options:
-      lang_label: true
+  # Match the markup emitted by GitHub Pages, including code spans.
+  syntax_highlighter: rouge
 
 # Default YAML values (more information on Jekyll's site)
 defaults:

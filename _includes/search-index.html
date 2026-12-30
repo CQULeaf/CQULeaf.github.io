@@ -2,7 +2,8 @@
 {%- assign labels = site.data.site-text[locale] -%}
 {%- assign project_list = '/projects/' -%}
 {%- if locale == 'zh' -%}{% assign project_list = '/zh/projects/' %}{%- endif -%}
-{%- assign entries = site.posts | concat: site.html_pages -%}
+{%- assign pages = site.html_pages | sort: 'url' -%}
+{%- assign entries = site.posts | concat: pages -%}
 [
   {%- for entry in entries -%}
     {%- if entry.lang != locale or entry.search_exclude or entry.title == nil -%}{% continue %}{%- endif -%}

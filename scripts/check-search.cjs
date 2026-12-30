@@ -6,6 +6,8 @@ const {index, matches} = require('../assets/js/search.js');
 for (const lang of ['en', 'zh']) {
   const root = lang === 'zh' ? '/zh/' : '/';
   const items = JSON.parse(fs.readFileSync(__dirname + '/../_site' + root + 'search.json', 'utf8'));
+  const pages = items.filter(item => item.kind === 'page').map(item => item.url);
+  assert.deepEqual(pages, [...pages].sort(), 'Page order must not depend on the build filesystem');
   const entries = index(items);
   const results = text => matches(entries, text).map(hit => hit.url);
   assert.equal(new Set(items.map(item => item.url)).size, items.length);
