@@ -53,8 +53,16 @@
     }
   }
 
+  function resultFocus(link, current, page, fallback) {
+    if (!link.hash || link.origin !== current.origin || link.pathname !== current.pathname ||
+        link.search !== current.search) return fallback;
+    // Same-document navigation does not replace the dialog. Keep Tab at the match.
+    const target = page.getElementById(link.hash.slice(1));
+    return target?.querySelector('a[href]') || fallback;
+  }
+
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { index, matches };
+    module.exports = { index, matches, resultFocus };
     return;
   }
   const dialog = document.getElementById('beautifuljekyll-search-overlay');
@@ -168,7 +176,10 @@
     }
   });
   results.addEventListener('click', event => {
-    if (event.target.closest('a')) dialog.close();
+    const link = event.target.closest('a');
+    if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    returnFocus = resultFocus(link, location, document, returnFocus);
+    dialog.close();
   });
 
   const form = document.querySelector('.error-copy:not([hidden]) .search-box');

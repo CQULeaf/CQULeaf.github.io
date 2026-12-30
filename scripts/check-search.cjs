@@ -1,7 +1,7 @@
 // Run after the Jekyll build. Exercise the production ranking code directly.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const {index, matches} = require('../assets/js/search.js');
+const {index, matches, resultFocus} = require('../assets/js/search.js');
 
 for (const lang of ['en', 'zh']) {
   const root = lang === 'zh' ? '/zh/' : '/';
@@ -15,6 +15,15 @@ for (const lang of ['en', 'zh']) {
   for (const term of ['计算机网络', 'COMPUTER NETWORKING', 'ＣＳ１４４']) {
     assert.equal(results(term)[0], root + 'projects/#project-computer-networking');
   }
+  const current = new URL(root + 'projects/', 'https://example.invalid');
+  const match = new URL(results('CS144')[0], current);
+  const trigger = {};
+  const titleLink = {};
+  const page = {getElementById: id => id === 'project-computer-networking'
+    ? {querySelector: () => titleLink} : null};
+  assert.equal(resultFocus(match, current, page, trigger), titleLink);
+  assert.equal(resultFocus(match, new URL(root, current), page, trigger), trigger);
+  assert.equal(resultFocus(new URL('#absent', current), current, page, trigger), trigger);
   assert(results('ROS2').includes(root + 'projects/leap-hand-inhand-reorientation/'));
   assert(results('灵巧手').includes(root + 'projects/leap-hand-inhand-rotation/'));
   assert(results('强化学习').includes(root + 'projects/leap-hand-inhand-rotation/'));
@@ -24,4 +33,4 @@ for (const lang of ['en', 'zh']) {
   assert.deepEqual(results('[.*+?'), []);
 }
 assert.throws(() => index([{url: '//example.invalid'}]));
-console.log('Search OK: translations, titles, mixed terms, aliases and empty queries.');
+console.log('Search OK: translations, titles, mixed terms, aliases, empty queries and focus.');
