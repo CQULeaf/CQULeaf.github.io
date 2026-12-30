@@ -25,7 +25,7 @@ common-js:
       // Storage is optional. The default theme works without it.
     }
   </script>
-  {% include gtm_body.html %}
+  {% if jekyll.environment == 'production' %}{% include gtm_body.html %}{% endif %}
 
   {% include nav.html %}
 

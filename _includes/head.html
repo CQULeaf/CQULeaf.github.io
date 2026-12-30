@@ -11,7 +11,6 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
   <meta name="msapplication-TileColor" content="#da532c">
-  <meta name="theme-color" content="#ffffff">
 
   <script async src="https://kit.fontawesome.com/824b450277.js" crossorigin="anonymous"></script>
 
@@ -38,9 +37,10 @@
       {{ page.share-description | strip_html | xml_escape }}
     {%- elsif page.subtitle -%}
       {{ page.subtitle | strip_html | xml_escape }}
+    {%- elsif page.excerpt -%}
+      {{ page.excerpt | strip_html | strip | truncate: 160 | xml_escape }}
     {%- else -%}
-      {%- assign excerpt_length = site.excerpt_length | default: 50 -%}
-      {{ page.content | strip_html | xml_escape | truncatewords: excerpt_length | strip }}
+      {{ pagetitle }}
     {%- endif -%}
   {% endcapture %}
 
@@ -57,7 +57,21 @@
   <meta name="author" content="{{ author }}">
   {% endif %}
 
-  <meta name="description" content="{{ description }}">
+  <meta name="description" content="{{ description | strip }}">
+  {% if page.url == '/404.html' %}<meta name="robots" content="noindex">{% endif %}
+  {% if page.translation_url %}
+    {% assign english = page.url %}
+    {% assign chinese = page.translation_url %}
+    {% if current_lang == 'zh' %}
+      {% assign english = page.translation_url %}
+      {% assign chinese = page.url %}
+    {% endif %}
+    <link rel="alternate" hreflang="en" href="{{ english | absolute_url }}">
+    <link rel="alternate" hreflang="zh-CN" href="{{ chinese | absolute_url }}">
+    <link rel="alternate" hreflang="x-default" href="{{ english | absolute_url }}">
+    <meta property="og:locale:alternate" content="{% if current_lang == 'zh' %}en_US{% else %}zh_CN{% endif %}">
+  {% endif %}
+  <meta property="og:locale" content="{% if current_lang == 'zh' %}zh_CN{% else %}en_US{% endif %}">
 
   {% if site.mobile-theme-col %}
   <meta name="theme-color" content="{{ site.mobile-theme-col }}">
@@ -71,10 +85,13 @@
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}">
   {% endif %}
 
-  {% include gtag.html %}
-  {% include gtm_head.html %}
-  {% include google_analytics.html %}
-  {% include cloudflare_analytics.html %}
+  {% if jekyll.environment == 'production' %}
+    {% include gtag.html %}
+    {% include gtm_head.html %}
+    {% include google_analytics.html %}
+    {% include cloudflare_analytics.html %}
+    {% include matomo.html %}
+  {% endif %}
 
   {% if layout.common-ext-css %}
     {% for css in layout.common-ext-css %}
@@ -144,9 +161,9 @@
   {% if page.id %}
   <meta property="og:type" content="article">
   {% if author != "" %}
-  <meta property="og:article:author" content="{{ author }}">
+  <meta property="article:author" content="{{ author }}">
   {% endif %}
-  <meta property="og:article:published_time" content="{{ page.date | date_to_xmlschema }}">
+  <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   {% else %}
@@ -160,17 +177,19 @@
   {% else %}
   <meta name="twitter:card" content="summary">
   {% endif %}
-  <meta name="twitter:site" content="@{{ site.social-network-links.twitter }}">
-  <meta name="twitter:creator" content="@{{ site.social-network-links.twitter }}">
+  {% assign handle = site.social-network-links.x | default: site.social-network-links.twitter %}
+  {% if handle and handle != '' %}
+    <meta name="twitter:site" content="@{{ handle | escape }}">
+    <meta name="twitter:creator" content="@{{ handle | escape }}">
+  {% endif %}
 
-  <meta property="twitter:title" content="{{ title }}">
-  <meta property="twitter:description" content="{{ description }}">
+  <meta name="twitter:title" content="{{ title }}">
+  <meta name="twitter:description" content="{{ description }}">
 
   {% if img != "" %}
   <meta name="twitter:image" content="{{ img | absolute_url }}">
   {% endif %}
 
-  {% include matomo.html %}
 
   {% if page.comments and site.staticman.repository and site.staticman.branch %}
   <link rel="stylesheet" href="{{ "/assets/css/staticman.css" | relative_url }}">
