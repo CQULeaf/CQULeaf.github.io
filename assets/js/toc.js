@@ -8,16 +8,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
   if (!tocContent || !blogPost) return;
 
-  // Get all headings from blog post
+  const sidebar = document.getElementById('toc-sidebar');
   const headings = blogPost.querySelectorAll('h2, h3, h4');
+  if (!headings.length) return;
 
-  if (headings.length === 0) {
-    // Hide the entire TOC sidebar if no headings
-    const tocSidebar = document.querySelector('.toc-sidebar');
-    if (tocSidebar) tocSidebar.style.display = 'none';
-    return;
-  }
-
+  const links = [];
   // Create TOC list
   const tocList = document.createElement('ul');
   const parents = [];
@@ -37,16 +32,12 @@ document.addEventListener('DOMContentLoaded', function() {
     a.textContent = heading.textContent;
     a.dataset.target = heading.id;
 
-    // Add click handler for smooth scroll
-    a.addEventListener('click', function(e) {
-      e.preventDefault();
-      const targetId = this.getAttribute('href').substring(1);
-      const target = document.getElementById(targetId);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        // Update URL without jump
-        history.pushState(null, null, '#' + targetId);
-      }
+    links.push(a);
+
+    // Let native fragment navigation handle history and keyboard focus.
+    a.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (!sidebar.classList.contains('toc-fixed')) sidebar.open = false;
     });
 
     li.appendChild(a);
@@ -68,57 +59,56 @@ document.addEventListener('DOMContentLoaded', function() {
 
   tocContent.appendChild(tocList);
 
-  // Active section highlighter on scroll
-  let currentActive = null;
-  const scrollMargin = 120; // Adjust based on navbar height
+  sidebar.hidden = false;
 
-  function updateActiveHeading() {
-    const scrollY = window.scrollY;
-    const windowHeight = window.innerHeight;
-
-    let newActive = null;
-
-    headings.forEach(function(heading) {
-      const rect = heading.getBoundingClientRect();
-      const top = rect.top - scrollMargin;
-
-      if (top <= 50 && rect.bottom > 50) {
-        newActive = heading.id;
+  let active = null;
+  let topOffset;
+  function highlight() {
+    let next = null;
+    if (blogPost.getBoundingClientRect().bottom > topOffset) {
+      for (let i = 0; i < headings.length; i++) {
+        if (headings[i].getBoundingClientRect().top > topOffset) break;
+        next = links[i];
       }
-    });
-
-    if (newActive !== currentActive) {
-      // Remove active class from all
-      tocContent.querySelectorAll('a').forEach(function(link) {
-        link.classList.remove('active');
-      });
-
-      // Add active class to current
-      if (newActive) {
-        const activeLink = tocContent.querySelector('a[data-target="' + newActive + '"]');
-        if (activeLink) {
-          activeLink.classList.add('active');
-        }
+    }
+    if (active === next) return;
+    if (active) {
+      active.classList.remove('active');
+      active.removeAttribute('aria-current');
+    }
+    active = next;
+    if (active) {
+      active.classList.add('active');
+      active.setAttribute('aria-current', 'location');
+      if (sidebar.open && sidebar.classList.contains('toc-fixed')) {
+        const item = active.getBoundingClientRect();
+        const box = sidebar.getBoundingClientRect();
+        if (item.top < box.top) sidebar.scrollTop += item.top - box.top;
+        if (item.bottom > box.bottom) sidebar.scrollTop += item.bottom - box.bottom;
       }
-
-      currentActive = newActive;
     }
   }
 
-  // Initial check
-  updateActiveHeading();
-
-  // Update on scroll with throttle
-  let scrollTimeout;
-  window.addEventListener('scroll', function() {
-    if (!scrollTimeout) {
-      scrollTimeout = setTimeout(function() {
-        updateActiveHeading();
-        scrollTimeout = null;
-      }, 50);
+  function layout() {
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const gutter = blogPost.getBoundingClientRect().left;
+    // Keep one rem clear on both sides of the 16rem panel.
+    const fixed = gutter >= 18 * rem;
+    if (fixed !== sidebar.classList.contains('toc-fixed')) {
+      sidebar.classList.toggle('toc-fixed', fixed);
+      sidebar.open = fixed;
     }
-  });
+    sidebar.style.left = fixed ? (gutter - 17 * rem) + 'px' : '';
+    topOffset = parseFloat(getComputedStyle(headings[0]).scrollMarginTop) + rem / 2;
+    highlight();
+  }
 
-  // Also update when window resizes
-  window.addEventListener('resize', updateActiveHeading);
+  layout();
+  window.addEventListener('resize', layout);
+  window.addEventListener('load', layout);
+  window.addEventListener('hashchange', highlight);
+  window.addEventListener('scroll', highlight, { passive: true });
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(layout).observe(blogPost);
+  }
 });

@@ -384,6 +384,11 @@ img {
   -webkit-transition: opacity 0.5s ease-in-out;
   -moz-transition: opacity 0.5s ease-in-out;
 }
+@media (max-width: 639px) {
+  .navbar-custom .avatar-container {
+    width: 2.25rem;
+  }
+}
 .navbar-custom.top-nav-short .avatar-container {
   opacity: 0;
   visibility: hidden;

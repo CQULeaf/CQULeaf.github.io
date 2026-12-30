@@ -60,6 +60,7 @@
   nav.classList.add('nav-ready');
   const resizeNav = () => nav.classList.toggle('top-nav-short', window.scrollY > 50);
   window.addEventListener('scroll', resizeNav, { passive: true });
+  window.addEventListener('hashchange', resizeNav);
   resizeNav();
 
   const themeButton = document.getElementById('theme-toggle');

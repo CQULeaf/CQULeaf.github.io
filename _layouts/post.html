@@ -23,14 +23,6 @@ layout: base
 
 {% include header.html type="post" %}
 
-<!-- Table of Contents Sidebar (floating) -->
-<aside class="toc-sidebar d-none d-lg-block" id="toc-sidebar">
-  <nav class="toc-nav" id="toc">
-    <h4 class="toc-title">{{ t.post.toc }}</h4>
-    <div id="toc-content"></div>
-  </nav>
-</aside>
-
 <main class="{% if page.full-width %} container-fluid {% else %} container-md {% endif %}">
   <div class="row">
     <div class="{% if page.full-width %} col {% else %} col-xl-8 offset-xl-2 col-lg-10 offset-lg-1 {% endif %}">
@@ -65,6 +57,11 @@ layout: base
           {% endfor %}
         </div>
       {% endif %}
+
+      <details class="toc-sidebar" id="toc-sidebar" hidden>
+        <summary class="toc-title">{{ t.post.toc }}</summary>
+        <nav id="toc-content" aria-label="{{ t.post.toc }}"></nav>
+      </details>
 
       <div class="blog-post{% if page.math %} math-post{% endif %}">
         {{ content }}
