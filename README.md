@@ -26,6 +26,12 @@ Recommended command:
 ```
 
 The script starts Jekyll with LiveReload on `http://127.0.0.1:4000`.
+Development previews include future-dated posts and omit analytics. The server
+checks both ports before it starts. If a port is occupied, the other process
+keeps running. Choose a different pair below. The preview uses a local WEBrick
+fix for conditional byte ranges so seeking in videos and PDFs works as expected.
+Restart the preview after changing `_config.yml` or the server scripts.
+
 The script auto-detects Ruby in this order:
 
 1. `RUBY_BIN=/path/to/ruby`
@@ -39,25 +45,55 @@ On Linux Ruby, gems use the repository-local bundle path by default. On Windows 
 If you want to override the defaults:
 
 ```bash
-PORT=4001 HOST=0.0.0.0 LIVE_RELOAD_PORT=35730 ./scripts/dev.sh
+PORT=4001 LIVE_RELOAD_PORT=35730 ./scripts/dev.sh
 ```
 
-Build without serving:
+Build locally without serving or including future posts (use `--future` to opt in):
 
 ```bash
 bash scripts/build.sh
 ```
 
-The build runs `python3 scripts/check-site-links.py` against the generated HTML.
-It resolves links, anchors, form actions and media from each page URL, including
-the extra directory in Chinese posts. It uses Python 3.9+ and the standard
-library. Remote URLs are skipped. Pass a different output directory to the
-checker if needed.
+### Check before publishing
 
-The site serves Bootstrap 4.4.1 CSS locally from `assets/css/vendor/` (MIT
-license alongside the file). Navigation, the home cover and search use local
-JavaScript. Check that basic navigation and the initial cover remain visible
-when scripts are blocked.
+```bash
+./scripts/check.sh
+```
+
+This runs one production build, checks CSS and script versions, and verifies
+the rendered files and client behavior. It requires the site's Ruby bundle,
+Python 3.9+, Node.js 18+ and ripgrep. No real messages or comments are sent.
+
+- Every build runs `python3 scripts/check-site-links.py`. It checks site-local
+  links, fragments, responsive images, icons, media, forms, fonts, translation
+  pairs, sharing metadata, search targets, RSS and the sitemap. Supply the
+  output directory as its argument to check a different build. External URLs
+  are outside this check.
+- The remaining checks cover math, read time, script syntax, pagination,
+  slideshow controls, search ranking, section navigation, the contact form,
+  clipboard actions and lazy discussions.
+- Preview both languages at phone and desktop widths. Check a dark page, the
+  keyboard path through search, a long article and any changed video player.
+  With JavaScript blocked, navigation and the first cover should still appear.
+
+### Maintain shared assets
+
+English and Chinese pages share layouts. The ordered gallery and its two
+sets of captions live in `_data/chongqing.yml`. Projects are listed in
+`_data/projects.yml` and the demonstrations in `_data/robot_projects.yml`.
+The search dialog fetches `/search.json` or `/zh/search.json` on first use.
+`_data/search_terms.yml` supplies search equivalents without changing public tags.
+
+- After changing CSS, JavaScript, the SVG sprite or palette settings, run
+  `python3 scripts/asset-versions.py --write`. Include the updated manifest
+  in the same commit. The production build uses that file without plugins.
+- When changing a cover, avatar or project logo, run `./scripts/prepare-images.sh`
+  with FFmpeg (libwebp) and ffprobe installed. Check in `assets/responsive/`
+  and `_data/responsive.yml` alongside the originals. This step leaves the
+  original photos, project media and post assets untouched.
+- Bootstrap CSS, the Font Awesome SVG sprite, Prism and the Pagella font files
+  are served locally. License files are beside the assets. The site loads code
+  tools, the contents panel, math and project media scripts only where used.
 
 Cleanup command:
 

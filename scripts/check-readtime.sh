@@ -5,7 +5,9 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 cd "$ROOT_DIR"
-bash scripts/build.sh >/dev/null
+if [[ "${1:-}" != "--built" ]]; then
+  bash scripts/build.sh >/dev/null
+fi
 
 EN_PAGE="_site/2026-04-02-codex-skills-i-recommend/index.html"
 ZH_PAGE="_site/zh/2026-04-02-codex-skills-i-recommend/index.html"
