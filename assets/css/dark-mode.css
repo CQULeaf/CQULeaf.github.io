@@ -308,18 +308,6 @@ body[data-theme="dark"] .language-toggle-label {
   color: #e0e0e0 !important;
 }
 
-/* ===== List Filters ===== */
-body[data-theme="dark"] .list-filters .list-filter {
-  border-color: #404040 !important;
-  color: #e0e0e0 !important;
-}
-
-body[data-theme="dark"] .list-filters .list-filter.filter-selected,
-body[data-theme="dark"] .list-filters .list-filter:hover {
-  background: #404040 !important;
-  color: #e0e0e0 !important;
-}
-
 /* ===== About Cards ===== */
 body[data-theme="dark"] .about-card {
   background: #2d2d2d !important;

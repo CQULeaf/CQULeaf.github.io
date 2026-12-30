@@ -32,12 +32,6 @@ cover-img:
 {% assign tag_labels = t.tag_labels | default: site.data.site-text.en.tag_labels %}
 {% assign posts = site.posts | where: "lang", current_lang %}
 
-<div class="list-filters">
-  <a href="/zh/" class="list-filter filter-selected">{{ t.home.all_posts }}</a>
-  <a href="/zh/archive/" class="list-filter">{{ t.home.archive }}</a>
-  <a href="/zh/tags/" class="list-filter">{{ t.home.index }}</a>
-</div>
-
 <div class="posts-list" id="posts-list">
   {% for post in posts %}
   <article class="post-preview">
