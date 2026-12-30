@@ -45,8 +45,19 @@ PORT=4001 HOST=0.0.0.0 LIVE_RELOAD_PORT=35730 ./scripts/dev.sh
 Build without serving:
 
 ```bash
-./scripts/build.sh
+bash scripts/build.sh
 ```
+
+The build runs `python3 scripts/check-site-links.py` against the generated HTML.
+It resolves links, anchors, form actions and media from each page URL, including
+the extra directory in Chinese posts. It uses Python 3.9+ and the standard
+library. Remote URLs are skipped. Pass a different output directory to the
+checker if needed.
+
+The site serves Bootstrap 4.4.1 CSS locally from `assets/css/vendor/` (MIT
+license alongside the file). Navigation, the home cover and search use local
+JavaScript. Check that basic navigation and the initial cover remain visible
+when scripts are blocked.
 
 Cleanup command:
 

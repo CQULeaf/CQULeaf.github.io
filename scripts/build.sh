@@ -67,4 +67,15 @@ if ! "$RUBY_BIN" -S bundle check >/dev/null 2>&1; then
   "$RUBY_BIN" -S bundle install
 fi
 
-exec "$RUBY_BIN" -S bundle exec jekyll build --future "$@"
+"$RUBY_BIN" -S bundle exec jekyll build --future "$@"
+
+# Run against the generated pages, including custom output directories.
+destination="_site"
+while (( $# )); do
+  case "$1" in
+    --destination|-d) shift; destination="$1" ;;
+    --destination=*) destination="${1#*=}" ;;
+  esac
+  shift
+done
+python3 scripts/check-site-links.py "$destination"
