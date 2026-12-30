@@ -1,5 +1,8 @@
 <div class="footer-connect">
   <h2>{{ t.footer.connect_title }}</h2>
   <p class="footer-connect-line">{{ t.footer.connect_prefix }}</p>
-  <a href="{{ footer_home | append: 'resume/' | relative_url }}">{{ t.footer.resume_label }}</a>
+  {% assign resume_path = footer_home | append: 'resume/' %}
+  {% unless page.url == resume_path %}
+    <a href="{{ resume_path | relative_url }}">{{ t.footer.resume_label }}</a>
+  {% endunless %}
 </div>

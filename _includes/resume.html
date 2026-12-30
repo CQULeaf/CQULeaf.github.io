@@ -1,0 +1,13 @@
+{% assign t = site.data.site-text[page.lang] %}
+{% assign resume_url = 'https://www.canva.com/design/DAGAmR1ODto/LNS8N3BaPixSJumGfErW0w/view' %}
+
+<div class="resume-actions">
+  <a class="resume-open" href="{{ resume_url }}" target="_blank" rel="noopener noreferrer">
+    {{ t.resume.open }} <span aria-hidden="true">↗</span>
+  </a>
+  <p>{{ t.resume.fallback }} <a href="mailto:{{ site.social-network-links.email }}">{{ t.resume.email }}</a></p>
+</div>
+
+<div class="resume-preview">
+  <iframe title="{{ t.resume.title }}" loading="lazy" src="{{ resume_url }}?embed" allowfullscreen></iframe>
+</div>

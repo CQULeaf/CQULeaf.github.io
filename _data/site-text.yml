@@ -64,6 +64,11 @@ en:
     exit: "Exit search"
     placeholder: "Search"
     empty: "No matches. Try another word or browse the archive."
+  resume:
+    open: "Open English résumé on Canva"
+    title: "Xuhang Ye’s résumé in English"
+    fallback: "Having trouble viewing it?"
+    email: "Email me."
   contact:
     header: "Quick Message Channel"
     subheader: "I WILL REPLY ASAP"
@@ -160,6 +165,11 @@ zh:
     exit: "退出搜索"
     placeholder: "搜索"
     empty: "没有找到相关内容。请换个关键词，或浏览归档。"
+  resume:
+    open: "在 Canva 中打开英文简历"
+    title: "叶旭航的英文简历"
+    fallback: "预览无法加载？"
+    email: "发邮件联系我"
   contact:
     header: "快速留言通道"
     subheader: "我会尽快回复你"
