@@ -61,7 +61,7 @@
   right: 1.35rem;
   bottom: 0.85rem;
   z-index: 2;
-  max-width: calc(100% - 2.7rem);
+  max-width: calc(100% - 5.5rem);
   padding: 0;
   background: none;
   color: #fff;
@@ -197,7 +197,7 @@
   .intro-header.big-img .img-desc {
     right: 1rem;
     bottom: 0.8rem;
-    max-width: calc(100% - 2rem);
+    max-width: calc(100% - 5rem);
     font-size: 0.72rem;
   }
 

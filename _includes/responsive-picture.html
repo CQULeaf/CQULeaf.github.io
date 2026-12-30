@@ -1,0 +1,9 @@
+{%- assign entry = site.data.responsive[include.src] -%}
+<picture{% if include.class %} class="{{ include.class }}"{% endif %}{% if include.caption %} data-caption="{{ include.caption | escape }}"{% endif %}>
+  {%- if entry -%}
+    <source type="image/webp" srcset="{{ entry.srcset | escape }}" sizes="{{ include.sizes }}">
+  {%- endif -%}
+  <img src="{{ include.src | relative_url | escape }}" alt="{{ include.alt | escape }}"
+       {% if entry %}width="{{ entry.width }}" height="{{ entry.height }}"{% endif %}
+       {% if include.lazy %}loading="lazy"{% endif %} {% if include.priority %}fetchpriority="high"{% endif %} decoding="async">
+</picture>

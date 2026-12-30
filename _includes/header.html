@@ -5,30 +5,36 @@
   {% assign date_format = "%Y年%-m月%-d日" %}
 {% endif %}
 
-{% if page.cover-img %}
-  {% assign initial_image = page.cover-img %}
-  {% if page.cover-img.first %}
-    {% assign initial_image = page.cover-img[0].first.first %}
-    {% assign initial_caption = page.cover-img[0].first.last %}
-  {% endif %}
-  <div id="header-big-imgs" data-num-img={% if page.cover-img.first %}{{ page.cover-img.size }}{% else %}1{% endif %}
-    {% for bigimg in page.cover-img %}
-    {% assign imgnum = forloop.index %}
-    {% for imginfo in bigimg %}
-    {% if imginfo[0] %}
-      data-img-src-{{ imgnum }}="{{ imginfo[0] | relative_url | escape }}"
-      data-img-desc-{{ imgnum }}="{{ imginfo[1] | escape }}"
-    {% else %}
-      data-img-src-{{ imgnum }}="{{ imginfo | relative_url | escape }}"
-    {% endif %}
-    {% endfor %}
-    {% endfor %}
-  ></div>
+{% assign gallery = site.data[page.cover_gallery] %}
+{% assign initial_image = gallery[0].src | default: page.cover-img %}
+{% if gallery %}
+  {% assign initial_caption = gallery[0][current_lang] %}
+{% elsif page.cover-img.first %}
+  {% assign initial_image = page.cover-img[0].first.first %}
+  {% assign initial_caption = page.cover-img[0].first.last %}
 {% endif %}
 
-<header class="header-section {% if page.cover-img %}has-img{% endif %}">
-<div class="intro-header{% if page.cover-img %} big-img{% endif %}"{% if page.cover-img %} style="background-image: url('{{ initial_image | relative_url | escape }}')"{% endif %}>
-  {% if page.cover-img or page.title %}
+<header class="header-section{% if initial_image %} has-img{% endif %}">
+<div class="intro-header{% if initial_image %} big-img{% endif %}">
+  {% if initial_image %}
+    {% include responsive-picture.html src=initial_image alt="" class="cover-photo" sizes="100vw" caption=initial_caption priority=true %}
+  {% endif %}
+  {% if gallery.size > 1 %}
+    <template id="header-big-imgs">
+      {% for photo in gallery offset:1 %}
+        {% assign caption = photo[current_lang] %}
+        {% include responsive-picture.html src=photo.src alt="" class="cover-photo" sizes="100vw" caption=caption %}
+      {% endfor %}
+    </template>
+    <button class="cover-control" type="button" hidden
+            data-play="{{ t.home.play }}" data-pause="{{ t.home.pause }}">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z"/>
+        <path class="play" d="M3 1v14l11-7z"/>
+      </svg>
+    </button>
+  {% endif %}
+  {% if initial_image or page.title %}
   <div class="container-md">
     <div class="row">
       <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
@@ -38,7 +44,7 @@
             {% if include.type == "page" %}
               <hr class="small">
               <span class="{{ include.type }}-subheading">
-                {%- if page.cover-img and page.subtitle contains ' / ' -%}
+                {%- if initial_image and page.subtitle contains ' / ' -%}
                   {%- assign parts = page.subtitle | strip_html | split: ' / ' -%}
                   {%- for part in parts -%}
                     {%- unless forloop.first -%}<span class="subtitle-divider"> / </span>{%- endunless -%}
@@ -73,7 +79,7 @@
     </div>
   </div>
   {% endif %}
-  {% if page.cover-img %}<span class="img-desc">{{ initial_caption | escape }}</span>{% endif %}
+  {% if initial_image %}<span class="img-desc">{{ initial_caption | escape }}</span>{% endif %}
 </div>
 
 {% if page.header-extra %}

@@ -10,7 +10,9 @@
         <div class="card-header">
             <a href="{{ project_link }}" target="_blank">
                 <div class="project-logo">
-                    <img src="{{ project.logo }}" alt="{{ project.alt }}">
+                    {% assign lazy = true %}
+                    {% if forloop.first %}{% assign lazy = false %}{% endif %}
+                    {% include responsive-picture.html src=project.logo alt=project.alt sizes="(max-width: 560px) 96px, 168px" lazy=lazy %}
                 </div>
             </a>
             <h2>{{ project.title[current_lang] | default: project.title.en }}</h2>

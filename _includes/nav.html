@@ -75,7 +75,7 @@
     <div class="avatar-container">
       <div class="avatar-img-border">
         <a href="{{ nav_root | absolute_url }}">
-          <img alt="{{ t.site_title }}" class="avatar-img" src="{{ site.avatar | relative_url }}" />
+          {% include responsive-picture.html src=site.avatar alt=t.site_title class="avatar-img" sizes="(max-width: 639px) 36px, (max-width: 1199px) 50px, 100px" %}
         </a>
       </div>
     </div>

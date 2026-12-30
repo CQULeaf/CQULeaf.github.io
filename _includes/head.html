@@ -117,6 +117,9 @@
   {%- capture img -%}
     {%- if page.share-img -%}
       {{ page.share-img }}
+    {%- elsif page.cover_gallery -%}
+      {%- assign gallery = site.data[page.cover_gallery] -%}
+      {{ gallery[0].src }}
     {%- elsif page.cover-img -%}
       {%- if page.cover-img.first -%}
         {{ page.cover-img[0].first.first }}

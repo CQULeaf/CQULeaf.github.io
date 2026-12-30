@@ -1375,3 +1375,36 @@ pre {
     display: inline-block;
   }
 }
+
+.navbar-custom .avatar-img, .navbar-custom .avatar-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+.cover-photo, .cover-photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cover-control {
+  position: absolute;
+  left: 1rem;
+  bottom: 0.55rem;
+  z-index: 3;
+  width: 2.25rem;
+  height: 2.25rem;
+  line-height: 1;
+  color: white;
+  background: #0b2037a6;
+  border-radius: 50%;
+  border: 1px solid #ffffff70;
+}
+.cover-control:hover, .cover-control:focus-visible { background: #0b2037; }
+.cover-control .play, .cover-control.is-paused .pause { display: none; }
+.cover-control.is-paused .play { display: inline; }

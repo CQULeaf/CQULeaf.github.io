@@ -134,47 +134,83 @@
     }
   }
 
-  // The first photograph and caption are already in the HTML.
-  const images = document.getElementById('header-big-imgs');
-  if (!images || images.dataset.numImg < 2) return;
-  const count = Number(images.dataset.numImg);
-  const header = document.querySelector('.intro-header.big-img');
+  // The first photo renders without JavaScript. Template contents stay inert.
+  const template = document.getElementById('header-big-imgs');
+  if (!template) return;
+
+  const header = template.parentElement;
   const caption = header.querySelector('.img-desc');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const visible = () => !document.hidden && !reducedMotion.matches && header.getBoundingClientRect().bottom > 0;
-  let current = 1;
-  let loading = false;
+  const control = header.querySelector('.cover-control');
+  const photos = [header.querySelector('.cover-photo'), ...template.content.children];
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let playing = !motion.matches && !navigator.connection?.saveData;
+  let inView = true;
+  let changing = false;
+  let active = photos[0];
+  let current = 0;
+  let timer;
+
+  function schedule() {
+    clearTimeout(timer);
+    control.setAttribute('aria-label', playing ? control.dataset.pause : control.dataset.play);
+    control.classList.toggle('is-paused', !playing);
+    if (playing && inView && !changing && !document.hidden) timer = setTimeout(rotate, 7000);
+  }
 
   function rotate() {
-    if (loading || !visible()) return;
-    loading = true;
-    const next = (current + Math.floor(Math.random() * (count - 1))) % count + 1;
-    const photo = new Image();
-    photo.onerror = () => { loading = false; };
-    photo.onload = () => {
-      if (!visible()) {
-        loading = false;
+    if (header.getBoundingClientRect().bottom <= 0) return schedule();
+    changing = true;
+    const next = (current + Math.floor(Math.random() * (photos.length - 1))) % photos.length + 1;
+    const layer = photos[next].cloneNode(true);
+    const image = layer.querySelector('img');
+    layer.classList.add('big-img-transition');
+    image.onload = () => {
+      image.onload = image.onerror = null;
+      if (!playing || document.hidden || header.getBoundingClientRect().bottom <= 0) {
+        layer.remove();
+        changing = false;
+        schedule();
         return;
       }
-      const layer = document.createElement('div');
-      layer.className = 'big-img-transition';
-      layer.style.backgroundImage = 'url("' + photo.src + '")';
       function finish() {
         clearTimeout(fallback);
         layer.removeEventListener('transitionend', finish);
-        header.style.backgroundImage = layer.style.backgroundImage;
-        caption.textContent = images.getAttribute('data-img-desc-' + next) || '';
-        layer.remove();
+        active.remove();
+        active = layer;
         current = next;
-        loading = false;
+        caption.textContent = layer.dataset.caption;
+        layer.classList.remove('big-img-transition');
+        layer.style.opacity = '';
+        changing = false;
+        schedule();
       }
-      // Match the caption to the CSS fade, even when transitions are disabled.
       const fallback = setTimeout(finish, 1050);
       layer.addEventListener('transitionend', finish);
-      header.prepend(layer);
       requestAnimationFrame(() => requestAnimationFrame(() => { layer.style.opacity = '1'; }));
     };
-    photo.src = images.getAttribute('data-img-src-' + next);
+    image.onerror = () => {
+      changing = false;
+      layer.remove();
+      schedule();
+    };
+    active.after(layer);
   }
-  setInterval(rotate, 7000);
+
+  control.hidden = false;
+  control.addEventListener('click', () => {
+    playing = !playing;
+    schedule();
+  });
+  motion.addEventListener('change', () => {
+    if (motion.matches) playing = false;
+    schedule();
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      schedule();
+    }).observe(header);
+  }
+  document.addEventListener('visibilitychange', schedule);
+  schedule();
 })();

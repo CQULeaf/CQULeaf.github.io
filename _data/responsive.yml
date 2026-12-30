@@ -1,0 +1,128 @@
+"/assets/img/Avatar.jpg":
+  width: 1080
+  height: 1080
+  srcset: "/assets/responsive/Avatar-100.webp 100w, /assets/responsive/Avatar-200.webp 200w"
+"/assets/img/project-logos/Big-Data.png":
+  width: 981
+  height: 640
+  srcset: "/assets/responsive/Big-Data-192.webp 192w, /assets/responsive/Big-Data-384.webp 384w"
+"/assets/img/project-logos/Computer-Networking.png":
+  width: 974
+  height: 639
+  srcset: "/assets/responsive/Computer-Networking-192.webp 192w, /assets/responsive/Computer-Networking-384.webp 384w"
+"/assets/img/project-logos/ConvoCorner.png":
+  width: 971
+  height: 636
+  srcset: "/assets/responsive/ConvoCorner-192.webp 192w, /assets/responsive/ConvoCorner-384.webp 384w"
+"/assets/img/project-logos/DDCA.png":
+  width: 981
+  height: 644
+  srcset: "/assets/responsive/DDCA-192.webp 192w, /assets/responsive/DDCA-384.webp 384w"
+"/assets/img/project-logos/DataStructure-Algorithm.png":
+  width: 981
+  height: 645
+  srcset: "/assets/responsive/DataStructure-Algorithm-192.webp 192w, /assets/responsive/DataStructure-Algorithm-384.webp 384w"
+"/assets/img/project-logos/DatabaseSystems.png":
+  width: 980
+  height: 643
+  srcset: "/assets/responsive/DatabaseSystems-192.webp 192w, /assets/responsive/DatabaseSystems-384.webp 384w"
+"/assets/img/project-logos/HarmonyOS-App-Development.png":
+  width: 974
+  height: 638
+  srcset: "/assets/responsive/HarmonyOS-App-Development-192.webp 192w, /assets/responsive/HarmonyOS-App-Development-384.webp 384w"
+"/assets/img/project-logos/MachineLearning.png":
+  width: 979
+  height: 642
+  srcset: "/assets/responsive/MachineLearning-192.webp 192w, /assets/responsive/MachineLearning-384.webp 384w"
+"/assets/img/project-logos/MathExperiment.png":
+  width: 978
+  height: 641
+  srcset: "/assets/responsive/MathExperiment-192.webp 192w, /assets/responsive/MathExperiment-384.webp 384w"
+"/assets/img/project-logos/Operating-System.png":
+  width: 968
+  height: 643
+  srcset: "/assets/responsive/Operating-System-192.webp 192w, /assets/responsive/Operating-System-384.webp 384w"
+"/assets/img/project-logos/compilers.png":
+  width: 970
+  height: 635
+  srcset: "/assets/responsive/compilers-192.webp 192w, /assets/responsive/compilers-384.webp 384w"
+"/assets/img/project-logos/leap-hand-reorientation.png":
+  width: 900
+  height: 600
+  srcset: "/assets/responsive/leap-hand-reorientation-192.webp 192w, /assets/responsive/leap-hand-reorientation-384.webp 384w"
+"/assets/img/project-logos/leap-hand-rotation.png":
+  width: 900
+  height: 600
+  srcset: "/assets/responsive/leap-hand-rotation-192.webp 192w, /assets/responsive/leap-hand-rotation-384.webp 384w"
+"/assets/img/project-logos/yxh-website.png":
+  width: 982
+  height: 644
+  srcset: "/assets/responsive/yxh-website-192.webp 192w, /assets/responsive/yxh-website-384.webp 384w"
+"/assets/img/big-imgs/Chongqing University1.jpg":
+  width: 2840
+  height: 2000
+  srcset: "/assets/responsive/Chongqing-University1-800.webp 800w, /assets/responsive/Chongqing-University1-1280.webp 1280w, /assets/responsive/Chongqing-University1-1920.webp 1920w"
+"/assets/img/big-imgs/Chongqing University10.jpg":
+  width: 2840
+  height: 2000
+  srcset: "/assets/responsive/Chongqing-University10-800.webp 800w, /assets/responsive/Chongqing-University10-1280.webp 1280w, /assets/responsive/Chongqing-University10-1920.webp 1920w"
+"/assets/img/big-imgs/Chongqing University2.jpg":
+  width: 2840
+  height: 2000
+  srcset: "/assets/responsive/Chongqing-University2-800.webp 800w, /assets/responsive/Chongqing-University2-1280.webp 1280w, /assets/responsive/Chongqing-University2-1920.webp 1920w"
+"/assets/img/big-imgs/Chongqing University3.jpg":
+  width: 2840
+  height: 2000
+  srcset: "/assets/responsive/Chongqing-University3-800.webp 800w, /assets/responsive/Chongqing-University3-1280.webp 1280w, /assets/responsive/Chongqing-University3-1920.webp 1920w"
+"/assets/img/big-imgs/Chongqing University4.jpg":
+  width: 2840
+  height: 2000
+  srcset: "/assets/responsive/Chongqing-University4-800.webp 800w, /assets/responsive/Chongqing-University4-1280.webp 1280w, /assets/responsive/Chongqing-University4-1920.webp 1920w"
+"/assets/img/big-imgs/Chongqing University5.jpg":
+  width: 2840
+  height: 2000
+  srcset: "/assets/responsive/Chongqing-University5-800.webp 800w, /assets/responsive/Chongqing-University5-1280.webp 1280w, /assets/responsive/Chongqing-University5-1920.webp 1920w"
+"/assets/img/big-imgs/Chongqing University6.jpg":
+  width: 2840
+  height: 2000
+  srcset: "/assets/responsive/Chongqing-University6-800.webp 800w, /assets/responsive/Chongqing-University6-1280.webp 1280w, /assets/responsive/Chongqing-University6-1920.webp 1920w"
+"/assets/img/big-imgs/Chongqing University7.jpg":
+  width: 2840
+  height: 2000
+  srcset: "/assets/responsive/Chongqing-University7-800.webp 800w, /assets/responsive/Chongqing-University7-1280.webp 1280w, /assets/responsive/Chongqing-University7-1920.webp 1920w"
+"/assets/img/big-imgs/Chongqing University8.jpg":
+  width: 2840
+  height: 2000
+  srcset: "/assets/responsive/Chongqing-University8-800.webp 800w, /assets/responsive/Chongqing-University8-1280.webp 1280w, /assets/responsive/Chongqing-University8-1920.webp 1920w"
+"/assets/img/big-imgs/Chongqing University9.jpg":
+  width: 2840
+  height: 2000
+  srcset: "/assets/responsive/Chongqing-University9-800.webp 800w, /assets/responsive/Chongqing-University9-1280.webp 1280w, /assets/responsive/Chongqing-University9-1920.webp 1920w"
+"/assets/img/big-imgs/Chongqing1.jpg":
+  width: 1915
+  height: 1253
+  srcset: "/assets/responsive/Chongqing1-800.webp 800w, /assets/responsive/Chongqing1-1280.webp 1280w, /assets/responsive/Chongqing1-1915.webp 1915w"
+"/assets/img/big-imgs/Chongqing2.jpg":
+  width: 1600
+  height: 1201
+  srcset: "/assets/responsive/Chongqing2-800.webp 800w, /assets/responsive/Chongqing2-1280.webp 1280w, /assets/responsive/Chongqing2-1600.webp 1600w"
+"/assets/img/big-imgs/Chongqing3.jpg":
+  width: 1500
+  height: 1000
+  srcset: "/assets/responsive/Chongqing3-800.webp 800w, /assets/responsive/Chongqing3-1280.webp 1280w, /assets/responsive/Chongqing3-1500.webp 1500w"
+"/assets/img/big-imgs/Chongqing4.jpg":
+  width: 1920
+  height: 1265
+  srcset: "/assets/responsive/Chongqing4-800.webp 800w, /assets/responsive/Chongqing4-1280.webp 1280w, /assets/responsive/Chongqing4-1920.webp 1920w"
+"/assets/img/big-imgs/Chongqing5.jpg":
+  width: 1280
+  height: 960
+  srcset: "/assets/responsive/Chongqing5-800.webp 800w, /assets/responsive/Chongqing5-1280.webp 1280w"
+"/assets/img/big-imgs/Chongqing6.jpg":
+  width: 1280
+  height: 853
+  srcset: "/assets/responsive/Chongqing6-800.webp 800w, /assets/responsive/Chongqing6-1280.webp 1280w"
+"/assets/img/big-imgs/Chongqing7.jpg":
+  width: 2300
+  height: 1533
+  srcset: "/assets/responsive/Chongqing7-800.webp 800w, /assets/responsive/Chongqing7-1280.webp 1280w, /assets/responsive/Chongqing7-1920.webp 1920w"

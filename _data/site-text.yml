@@ -13,6 +13,8 @@ en:
   home:
     title: "Hi, I'm Xuhang Ye"
     subtitle: "CS Student / Passionate Learner / Open-Source Developer"
+    play: "Play slideshow"
+    pause: "Pause slideshow"
     all_posts: "All posts"
     archive: "Archive"
     posted_on: "Posted on"
@@ -118,6 +120,8 @@ zh:
   home:
     title: "你好，我是叶旭航"
     subtitle: "计算机学生 / 热爱学习 / 开源开发者"
+    play: "播放轮播图"
+    pause: "暂停轮播图"
     all_posts: "全部文章"
     archive: "归档"
     posted_on: "发布于"
