@@ -31,7 +31,7 @@ export JEKYLL_ENV=development
 source "$ROOT_DIR/scripts/ruby-env.sh"
 
 echo "Starting Jekyll at http://$HOST:$PORT"
-exec "$RUBY_BIN" -S bundle exec jekyll serve \
+exec "$RUBY_BIN" -S bundle exec ruby -r ./scripts/preview-ranges.rb -S jekyll serve \
   --host "$HOST" \
   --port "$PORT" \
   --livereload \
