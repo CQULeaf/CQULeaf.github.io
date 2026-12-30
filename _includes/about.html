@@ -4,7 +4,7 @@
     {% for item in page.cards %}
       <div class="about-card{% if forloop.last %} highlight{% endif %}">
         <div class="about-card-header">
-          <div class="about-card-icon" aria-hidden="true"><span class="fa fa-{{ item.icon }}"></span></div>
+          <div class="about-card-icon" aria-hidden="true">{% include icon.html name=item.icon %}</div>
           <h3 class="about-card-title">{{ item.title }}</h3>
         </div>
         <div class="about-card-content"><p>{{ item.text }}</p></div>

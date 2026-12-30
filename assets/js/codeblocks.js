@@ -1,68 +1,51 @@
-/* ============================================
-   Enhanced Code Blocks - Language Label & Copy
-   ============================================ */
-
-document.addEventListener('DOMContentLoaded', function() {
-  // Wait for Prism to finish highlighting
-  if (typeof Prism !== 'undefined') {
-    Prism.highlightAll();
-  }
-
-  // Get all code blocks
-  const codeBlocks = document.querySelectorAll('pre[class*="language-"]');
-
-  codeBlocks.forEach(function(pre) {
-    // Get the code element
-    const code = pre.querySelector('code');
-    if (!code) return;
-
-    // Get language from class (e.g., language-python)
-    const langClass = Array.from(pre.classList).find(cls => cls.startsWith('language-'));
-    const lang = langClass ? langClass.replace('language-', '') : '';
-
-    // Create wrapper
+// Highlight and copy locally. The original pre/code pair works without JavaScript.
+(function () {
+  if (window.Prism) Prism.highlightAll();
+  const zh = document.documentElement.lang.startsWith('zh');
+  for (const code of document.querySelectorAll('.blog-post pre > code')) {
+    const pre = code.parentNode;
     const wrapper = document.createElement('div');
     wrapper.className = 'code-block-wrapper';
+    const tools = document.createElement('div');
+    tools.className = 'code-tools';
 
-    // Add language label if language is detected
-    if (lang && lang !== 'plain') {
-      const label = document.createElement('span');
-      label.className = 'code-lang-label';
-      label.textContent = lang;
-      wrapper.appendChild(label);
-      pre.style.paddingTop = '2.5rem';
-    }
+    const language = code.className.match(/(?:^|\s)language-([\w-]+)/);
+    const label = document.createElement('span');
+    label.textContent = language ? language[1] : '';
+    tools.append(label);
 
-    // Create copy button
-    const copyBtn = document.createElement('button');
-    copyBtn.className = 'copy-button';
-    copyBtn.textContent = 'Copy';
-    copyBtn.setAttribute('aria-label', 'Copy code to clipboard');
-
-    copyBtn.addEventListener('click', function() {
-      const codeText = code.textContent;
-
-      navigator.clipboard.writeText(codeText).then(function() {
-        copyBtn.textContent = 'Copied!';
-        copyBtn.classList.add('copied');
-
-        setTimeout(function() {
-          copyBtn.textContent = 'Copy';
-          copyBtn.classList.remove('copied');
-        }, 2000);
-      }).catch(function(err) {
-        console.error('Failed to copy:', err);
-        copyBtn.textContent = 'Error';
-        setTimeout(function() {
-          copyBtn.textContent = 'Copy';
-        }, 2000);
-      });
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'copy-button';
+    button.textContent = 'Copy';
+    button.setAttribute('aria-label', zh ? '复制代码' : 'Copy code to clipboard');
+    const status = document.createElement('span');
+    status.className = 'sr-only';
+    status.setAttribute('role', 'status');
+    let reset;
+    button.addEventListener('click', async () => {
+      clearTimeout(reset);
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        status.textContent = zh ? '已复制' : 'Copied!';
+        button.textContent = 'Copied!';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = zh ? '请手动复制选中的代码' : 'Copy the selected code manually';
+        button.textContent = 'Error';
+      }
+      reset = setTimeout(() => {
+        status.textContent = '';
+        button.textContent = 'Copy';
+      }, 2000);
     });
-
-    wrapper.appendChild(copyBtn);
-
-    // Wrap the pre element
-    pre.parentNode.insertBefore(wrapper, pre);
-    wrapper.appendChild(pre);
-  });
-});
+    tools.append(button, status);
+    pre.before(wrapper);
+    wrapper.append(tools, pre);
+    pre.tabIndex = 0;
+  }
+})();

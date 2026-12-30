@@ -63,25 +63,6 @@
   window.addEventListener('hashchange', resizeNav);
   resizeNav();
 
-  const themeButton = document.getElementById('theme-toggle');
-  function applyTheme(theme) {
-    document.body.dataset.theme = theme;
-    nav.dataset.theme = theme;
-    nav.classList.toggle('navbar-dark', theme === 'dark');
-    nav.classList.toggle('navbar-light', theme === 'light');
-    themeButton.setAttribute('aria-pressed', String(theme === 'dark'));
-  }
-  applyTheme(document.body.dataset.theme || 'light');
-  themeButton.addEventListener('click', () => {
-    const theme = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
-    applyTheme(theme);
-    remember('theme', theme);
-    document.querySelectorAll('iframe.giscus-frame').forEach(frame => {
-      frame.contentWindow.postMessage({ giscus: { setConfig: { theme } } }, 'https://giscus.app');
-    });
-  });
-  themeButton.parentElement.hidden = false;
-
   // The first photo renders without JavaScript. Template contents stay inert.
   const template = document.getElementById('header-big-imgs');
   if (!template) return;

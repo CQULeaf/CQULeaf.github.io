@@ -154,16 +154,13 @@ mobile-theme-col: "#0085A1"
 site-css:
   - "/assets/css/theme.css"
   - "/assets/css/dark-mode.css"
-  - "/assets/css/codeblocks.css"
-  - "/assets/css/toc.css"
 
 # Optional include files to render in the footer across the whole site
 footer-extra:
   - "footer-connect.html"
 
 # If you have common JavaScript files that should be included in every page, list them here
-site-js:
-  - "/assets/js/copy-text.js"
+#site-js: []
 
 #################################
 # --- Web Analytics Section --- #

@@ -95,17 +95,17 @@ layout: base
       <ul class="pagination blog-pager">
         {% if previous_post %}
         <li class="page-item previous">
-          <a class="page-link" href="{{ previous_post.url | relative_url }}" data-toggle="tooltip" data-placement="top" title="{{ previous_post.title | strip_html | xml_escape }}">
-            <i class="fas fa-arrow-left" alt="Previous Post"></i>
+          <a class="page-link" href="{{ previous_post.url | relative_url }}" aria-label="{{ t.post.previous }}" title="{{ previous_post.title | strip_html | xml_escape }}">
+            {% include icon.html name="arrow-left" %}
             <span class="d-none d-sm-inline-block">{{ t.post.previous }}</span>
           </a>
         </li>
         {% endif %}
         {% if next_post %}
         <li class="page-item next">
-          <a class="page-link" href="{{ next_post.url | relative_url }}" data-toggle="tooltip" data-placement="top" title="{{ next_post.title | strip_html | xml_escape }}">
+          <a class="page-link" href="{{ next_post.url | relative_url }}" aria-label="{{ t.post.next }}" title="{{ next_post.title | strip_html | xml_escape }}">
             <span class="d-none d-sm-inline-block">{{ t.post.next }}</span>
-            <i class="fas fa-arrow-right" alt="Next Post"></i>
+            {% include icon.html name="arrow-right" %}
           </a>
         </li>
         {% endif %}

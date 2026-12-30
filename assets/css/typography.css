@@ -1,7 +1,7 @@
 /* Pagella is an open Palatino-style face; Noto Serif SC supplies CJK glyphs.
    Keep the Latin face first so mixed Chinese/English text uses both families. */
 :root {
-  --site-font: 'TeX Gyre Pagella', 'Palatino Linotype', Palatino, 'Book Antiqua', 'Noto Serif CJK SC', 'Noto Serif SC', serif;
+  --site-font: 'TeX Gyre Pagella', 'Palatino Linotype', Palatino, 'Book Antiqua', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', SimSun, serif;
 }
 
 body {

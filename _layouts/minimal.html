@@ -3,8 +3,8 @@ common-css:
   - "/assets/css/vendor/bootstrap-4.4.1.min.css"
   - "/assets/css/typography.css"
   - "/assets/css/beautifuljekyll-minimal.css"
-common-ext-css:
-  - "https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300..800&display=swap"
+common-js:
+  - "/assets/js/theme.js"
 ---
 
 <!DOCTYPE html>
@@ -12,7 +12,8 @@ common-ext-css:
 
   {% include head.html %}
 
-  <body>
+  <body data-current-lang="{{ page.lang }}">
+    {% include theme-start.html %}
 
     <main class="{% if page.full-width %} container-fluid {% else %} container-md {% endif %} main-content">
       {% if page.before-content %}

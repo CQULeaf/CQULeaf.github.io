@@ -7,7 +7,7 @@
   <li class="list-inline-item">
     <a href="{{ '/feed.xml' | relative_url }}" title="RSS">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fas fa-rss"></i>
+        {% include icon.html name="rss" %}
       </span>
       <span class="sr-only">RSS</span>
     </a>
@@ -18,7 +18,7 @@
   <li class="list-inline-item">
     <a href="mailto:{{ network[1] }}" title="{{ t.footer.email_icon }}">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fas fa-envelope"></i>
+        {% include icon.html name="envelope" %}
       </span>
       <span class="footer-network-label">{{ t.footer.email_icon }}</span>
    </a>
@@ -29,7 +29,7 @@
   <li class="list-inline-item">
     <a href="https://calendly.com/{{ network[1] }}" title="Schedule a meeting with me">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fas fa-calendar-check"></i>
+        {% include icon.html name="calendar-check" %}
       </span>
       <span class="sr-only">Schedule a meeting with me</span>
    </a>
@@ -40,7 +40,7 @@
   <li class="list-inline-item">
     <a href="https://www.facebook.com/{{ network[1] }}" title="Facebook">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fab fa-facebook"></i>
+        {% include icon.html name="facebook" %}
       </span>
       <span class="sr-only">Facebook</span>
    </a>
@@ -51,7 +51,7 @@
   <li class="list-inline-item">
     <a href="https://t.me/{{ network[1] }}" title="Telegram">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fab fa-telegram-plane"></i>
+        {% include icon.html name="telegram-plane" %}
       </span>
       <span class="footer-network-label">Telegram</span>
     </a>
@@ -62,7 +62,7 @@
   <li class="list-inline-item">
     <a href="https://github.com/{{ network[1] }}" title="GitHub">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fab fa-github"></i>
+        {% include icon.html name="github" %}
       </span>
       <span class="footer-network-label">GitHub</span>
    </a>
@@ -73,7 +73,7 @@
   <li class="list-inline-item">
     <a href="https://gitlab.com/{{ network[1] }}" title="GitLab">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fab fa-gitlab"></i>
+        {% include icon.html name="gitlab" %}
       </span>
       <span class="sr-only">GitLab</span>
    </a>
@@ -84,7 +84,7 @@
   <li class="list-inline-item">
     <button type="button" class="footer-wechat-toggle" popovertarget="wechat-contact">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fab fa-weixin"></i>
+        {% include icon.html name="weixin" %}
       </span>
       <span class="footer-network-label">{{ t.footer.wechat }}</span>
     </button>
@@ -106,7 +106,7 @@
   <li class="list-inline-item">
     <a href="https://twitter.com/{{ network[1] }}" title="Twitter">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fab fa-twitter"></i>
+        {% include icon.html name="twitter" %}
       </span>
       <span class="sr-only">Twitter</span>
    </a>
@@ -117,7 +117,7 @@
   <li class="list-inline-item">
     <a href="https://reddit.com/u/{{ network[1] }}" title="Reddit">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fab fa-reddit"></i>
+        {% include icon.html name="reddit" %}
       </span>
       <span class="sr-only">Reddit</span>
    </a>
@@ -128,7 +128,7 @@
   <li class="list-inline-item">
     <a href="https://www.linkedin.com/in/{{ network[1] }}/" title="LinkedIn">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fab fa-linkedin"></i>
+        {% include icon.html name="linkedin" %}
       </span>
       <span class="footer-network-label">LinkedIn</span>
    </a>
@@ -139,7 +139,7 @@
   <li class="list-inline-item">
     <a href="https://www.xing.com/profile/{{ network[1] }}" title="Xing">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fab fa-xing"></i>
+        {% include icon.html name="xing" %}
       </span>
       <span class="sr-only">Xing</span>
    </a>
@@ -150,7 +150,7 @@
   <li class="list-inline-item">
     <a href="https://stackoverflow.com/users/{{ network[1] }}" title="StackOverflow">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fab fa-stack-overflow"></i>
+        {% include icon.html name="stack-overflow" %}
       </span>
       <span class="sr-only">StackOverflow</span>
    </a>
@@ -161,7 +161,7 @@
   <li class="list-inline-item">
     <a href="https://www.snapchat.com/add/{{ network[1] }}" title="Snapchat">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fab fa-snapchat-ghost"></i>
+        {% include icon.html name="snapchat-ghost" %}
       </span>
       <span class="sr-only">Snapchat</span>
    </a>
@@ -172,7 +172,7 @@
   <li class="list-inline-item">
     <a href="https://www.instagram.com/{{ network[1] }}" title="Instagram">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fab fa-instagram"></i>
+        {% include icon.html name="instagram" %}
       </span>
       <span class="sr-only">Instagram</span>
    </a>
@@ -183,7 +183,7 @@
   <li class="list-inline-item">
     <a href="https://www.youtube.com/{{ network[1] }}" title="YouTube">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fab fa-youtube"></i>
+        {% include icon.html name="youtube" %}
       </span>
       <span class="sr-only">YouTube</span>
    </a>
@@ -194,7 +194,7 @@
   <li class="list-inline-item">
     <a href="https://open.spotify.com/user/{{ network[1] }}" title="Spotify">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fab fa-spotify"></i>
+        {% include icon.html name="spotify" %}
       </span>
       <span class="sr-only">Spotify</span>
    </a>
@@ -205,7 +205,7 @@
   <li class="list-inline-item">
     <a href="tel:{{ network[1] }}" title="Phone">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fas fa-phone"></i>
+        {% include icon.html name="phone" %}
       </span>
       <span class="sr-only">Phone</span>
    </a>
@@ -216,7 +216,7 @@
   <li class="list-inline-item">
     <a href="https://steamcommunity.com/id/{{ network[1] }}" title="Steam">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fab fa-steam"></i>
+        {% include icon.html name="steam" %}
       </span>
       <span class="sr-only">Steam</span>
    </a>
@@ -227,7 +227,7 @@
   <li class="list-inline-item">
     <a href="https://www.twitch.tv/{{ network[1] }}" title="Twitch">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fab fa-twitch"></i>
+        {% include icon.html name="twitch" %}
       </span>
       <span class="sr-only">Twitch</span>
    </a>
@@ -238,7 +238,7 @@
   <li class="list-inline-item">
     <a href="https://yelp.com/{{ network[1] }}" title="Yelp">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fab fa-yelp"></i>
+        {% include icon.html name="yelp" %}
       </span>
       <span class="sr-only">Yelp</span>
    </a>
@@ -249,7 +249,7 @@
   <li class="list-inline-item">
     <a rel="me" href="https://{{ network[1] }}" title="Mastodon">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fab fa-mastodon"></i>
+        {% include icon.html name="mastodon" %}
       </span>
       <span class="sr-only">Mastodon</span>
     </a>
@@ -260,7 +260,7 @@
   <li class="list-inline-item">
     <a rel="me" href="https://bsky.app/profile/{{ network[1] }}" title="Bluesky">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fas fa-square"></i>
+        {% include icon.html name="square" %}
       </span>
       <span class="sr-only">Bluesky</span>
     </a>
@@ -271,7 +271,7 @@
  <li class="list-inline-item">
    <a href="https://orcid.org/{{ network[1] }}" title="ORCID">
      <span class="footer-network-icon" aria-hidden="true">
-       <i class="fab fa-orcid"></i>
+       {% include icon.html name="orcid" %}
      </span>
      <span class="sr-only">ORCID</span>
    </a>
@@ -282,7 +282,7 @@
   <li class="list-inline-item">
     <a href="https://scholar.google.com/citations?user={{ network[1] }}" title="Google Scholar">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fa fa-graduation-cap"></i>
+        {% include icon.html name="graduation-cap" %}
       </span>
       <span class="sr-only">Google Scholar</span>
     </a>
@@ -293,7 +293,7 @@
   <li class="list-inline-item">
     <a href="https://patreon.com/{{ network[1] }}" title="Patreon">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fab fa-patreon"></i>
+        {% include icon.html name="patreon" %}
       </span>
       <span class="sr-only">Patreon</span>
     </a>
@@ -304,7 +304,7 @@
   <li class="list-inline-item">
     <a href="https://medium.com/@{{ network[1] }}" title="Medium">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fab fa-medium"></i>
+        {% include icon.html name="medium" %}
       </span>
       <span class="sr-only">Medium</span>
     </a>
@@ -315,7 +315,7 @@
   <li class="list-inline-item">
     <a href="https://{{ network[1] }}.itch.io/" title="Itchio">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fab fa-itch-io"></i>
+        {% include icon.html name="itch-io" %}
       </span>
       <span class="sr-only">Itchio</span>
    </a>
@@ -330,7 +330,7 @@
   <li class="list-inline-item">
     <a href="https://discord.com/{{discord_url_prefix}}{{network[1]}}" title="Discord">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fab fa-discord"></i>
+        {% include icon.html name="discord" %}
       </span>
       <span class="sr-only">Discord</span>
    </a>
@@ -341,7 +341,7 @@
   <li class="list-inline-item">
     <a href="https://www.kaggle.com/{{ network[1] }}" title="Kaggle">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fab fa-kaggle"></i>
+        {% include icon.html name="kaggle" %}
       </span>
       <span class="sr-only">Kaggle</span>
    </a>
@@ -352,7 +352,7 @@
   <li class="list-inline-item">
     <a href="https://www.hackerrank.com/{{ network[1] }}" title="Hackerrank">
       <span class="footer-network-icon" aria-hidden="true">
-        <i class="fab fa-hackerrank"></i>
+        {% include icon.html name="hackerrank" %}
       </span>
       <span class="sr-only">Hackerrank</span>
    </a>

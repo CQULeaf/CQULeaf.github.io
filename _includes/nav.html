@@ -17,7 +17,7 @@
   {% assign language_target_code = 'EN' %}
 {% endif %}
 
-<nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom {% if page.nav-short %}top-nav-short-permanent{% else %}top-nav-regular{% endif %}" data-theme="light">
+<nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom {% if page.nav-short %}top-nav-short-permanent{% else %}top-nav-regular{% endif %}">
 
   {%- if site.title-img -%}
     <a class="navbar-brand navbar-brand-logo" href="{{ nav_root | absolute_url }}"><img alt="{{ t.site_title }} Logo" src="{{ site.title-img | relative_url}}"/></a>
@@ -49,13 +49,8 @@
         </li>
       {%- endif -%}
 
-      <li class="nav-item" hidden>
-        <button type="button" class="nav-link theme-toggle" id="theme-toggle" aria-label="{{ t.nav.toggle_theme }}" title="{{ t.nav.toggle_theme }}">
-          <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path class="moon" d="M20 16A10 10 0 0 1 8 3a10 10 0 1 0 12 13Z"></path>
-            <g class="sun"><circle cx="12" cy="12" r="5"></circle><path stroke="currentColor" stroke-width="2" d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"></path></g>
-          </svg>
-        </button>
+      <li class="nav-item">
+        {% include theme-toggle.html %}
       </li>
       <li class="nav-item">
         <a class="nav-link language-toggle" id="language-toggle" href="{{ language_target | relative_url }}" title="{{ t.nav.toggle_language }}" aria-label="{{ t.nav.toggle_language }}">

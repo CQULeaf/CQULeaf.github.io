@@ -1,32 +1,30 @@
 ---
 common-css:
   - "/assets/css/vendor/bootstrap-4.4.1.min.css"
-  - "/assets/css/bootstrap-social.css"
   - "/assets/css/typography.css"
   - "/assets/css/beautifuljekyll.css"
   - "/assets/css/search.css"
-common-ext-css:
-  - "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css"
-  - "https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300..800&display=swap"
 common-js:
   - "/assets/js/beautifuljekyll.js"
+  - "/assets/js/theme.js"
   - "/assets/js/search.js"
+  - "/assets/js/copy-text.js"
 ---
 {% assign current_lang = page.lang | default: 'en' %}
 
+{% if page.layout == 'post' %}
+  {% if page.content contains '<pre' %}{% assign has_code = true %}{% endif %}
+  {% if page.content contains '<h2' or page.content contains '<h3' or page.content contains '<h4' %}
+    {% assign has_toc = true %}
+  {% endif %}
+{% endif %}
 <!DOCTYPE html>
 <html lang="{{ page.language | default: site.language | default: 'en' }}">
 <!-- Beautiful Jekyll 6.0.1 | Copyright Dean Attali 2023 -->
 {% include head.html %}
 
 <body data-current-lang="{{ current_lang }}" data-translation-url="{{ page.translation_url | default: '' }}">
-  <script>
-    try {
-      if (localStorage.getItem('theme') === 'dark') document.body.dataset.theme = 'dark';
-    } catch {
-      // Storage is optional. The default theme works without it.
-    }
-  </script>
+  {% include theme-start.html %}
   {% if jekyll.environment == 'production' %}{% include gtm_body.html %}{% endif %}
 
   {% include nav.html %}

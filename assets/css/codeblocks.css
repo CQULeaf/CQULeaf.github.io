@@ -1,102 +1,52 @@
-/* ============================================
-   Enhanced Code Blocks with Prism.js
-   ============================================ */
-
-/* Code block wrapper */
+/* Shared by code blocks with or without syntax highlighting. */
+.blog-post pre, .code-block-wrapper {
+  background: #1b2a37;
+  color: #eef5fa;
+  border-radius: var(--radius);
+}
 .code-block-wrapper {
-  position: relative;
-  margin: 1.5rem 0;
-  border-radius: 0.5rem;
+  margin: 1.6rem 0;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
-
-/* Language label */
-.code-block-wrapper .code-lang-label {
-  position: absolute;
-  top: 0;
-  left: 0;
-  padding: 0.25rem 0.75rem;
-  font-family: var(--site-font);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #fff;
-  background-color: #5a5a5a;
-  border-radius: 0 0 0.375rem 0;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  z-index: 1;
+.code-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #253a4b;
+  padding: 0.28rem 0.5rem 0.28rem 1.1rem;
+  font: 0.83rem/1.4 system-ui, sans-serif;
+  color: #c2d7e6;
 }
-
-/* Copy button */
-.code-block-wrapper .copy-button {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-  padding: 0.35rem 0.65rem;
-  font-family: var(--site-font);
-  font-size: 0.75rem;
-  color: #ccc;
-  background-color: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 0.3rem;
-  cursor: pointer;
-  opacity: 0;
-  transition: all 0.2s ease;
-  z-index: 1;
+.copy-button {
+  min-width: 4.4rem;
+  min-height: 2.25rem;
+  color: #e6f4ff;
+  background: transparent;
+  border: 1px solid #607b90;
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.75rem;
 }
-
-.code-block-wrapper:hover .copy-button {
-  opacity: 1;
+.copy-button:is(:hover, :focus-visible) { background: #38566c; }
+.code-block-wrapper :focus-visible { outline: 2px solid #b7dcff; outline-offset: -3px; }
+.blog-post pre {
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  white-space: pre;
+  font: 0.93rem/1.7 ui-monospace, 'Cascadia Code', Consolas, monospace;
+  tab-size: 4;
 }
-
-.code-block-wrapper .copy-button:hover {
-  color: #fff;
-  background-color: rgba(255, 255, 255, 0.2);
-}
-
-.code-block-wrapper .copy-button.copied {
-  color: #4ade80;
-  border-color: #4ade80;
-}
-
-/* Prism overrides */
-body :not(pre) > code[class*="language-"] {
-  color: #c7254e;
-  background-color: #f9f2f4;
-}
-
-.code-block-wrapper pre[class*="language-"] {
+.code-block-wrapper pre {
   margin: 0;
-  padding: 2.5rem 1rem 1rem;
   border-radius: 0;
-  background: #2d2d2d;
 }
-
-.code-block-wrapper pre[class*="language-"] code {
-  font-family: 'Fira Code', 'Source Code Pro', 'Consolas', monospace;
-  font-size: 0.875rem;
-  line-height: 1.6;
+.blog-post pre code {
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  padding: 0;
 }
-
-/* Line numbers */
-.code-block-wrapper .line-numbers {
-  padding: 2.5rem 0 1rem 3.5rem !important;
-}
-
-.code-block-wrapper .line-numbers-rows {
-  top: 2.5rem !important;
-}
-
-/* Dark mode support */
-[data-theme="dark"] .code-block-wrapper {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-}
-
-[data-theme="dark"] .code-block-wrapper pre[class*="language-"] {
-  background: #1e1e1e;
-}
-
-[data-theme="dark"] .code-block-wrapper .code-lang-label {
-  background-color: #4a4a4a;
-}
+.token.comment { color: #aabfcd; }
+.token.keyword, .token.operator, .token.variable { color: #f5bfd0; }
+.token.string, .token.char, .token.number { color: #b4e7c2; }
+.token.builtin, .token.function { color: #93d9ff; }
+.token.parameter, .token.boolean { color: #f8cf87; }

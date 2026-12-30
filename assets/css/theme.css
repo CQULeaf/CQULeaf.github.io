@@ -44,3 +44,6 @@ a:hover, a:focus { color: var(--accent-hover); }
     scroll-behavior: auto !important;
   }
 }
+
+.site-icon { vertical-align: -0.12em; flex: none; }
+[data-theme="dark"] .site-icon { color: inherit; }
