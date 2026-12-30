@@ -82,58 +82,6 @@
   });
   themeButton.parentElement.hidden = false;
 
-  const dialog = document.getElementById('beautifuljekyll-search-overlay');
-  if (dialog && typeof dialog.showModal === 'function') {
-    const searchButton = document.getElementById('nav-search-link');
-    const input = document.getElementById('nav-search-input');
-    const empty = document.getElementById('search-empty');
-    const results = document.getElementById('search-results-container');
-    const entries = Array.from(results.querySelectorAll('a'), link => ({
-      item: link.parentElement,
-      text: [link.textContent, link.dataset.keywords, link.getAttribute('href')].join(' ').toLowerCase()
-    }));
-    let returnFocus;
-
-    function search() {
-      const query = input.value.trim().toLowerCase();
-      let count = 0;
-      for (const { item, text } of entries) {
-        item.hidden = !query || !text.includes(query);
-        if (!item.hidden) count++;
-      }
-      empty.hidden = !query || count > 0;
-      results.scrollTop = 0;
-    }
-    function openSearch(trigger, query) {
-      returnFocus = menu.classList.contains('show') ? toggle : trigger;
-      setMenu(false);
-      input.value = query;
-      search();
-      dialog.showModal();
-      document.body.classList.add('overflow-hidden');
-      input.focus();
-      input.select();
-    }
-
-    input.addEventListener('input', search);
-    searchButton.addEventListener('click', () => openSearch(searchButton, ''));
-    searchButton.parentElement.hidden = false;
-    document.getElementById('nav-search-exit').addEventListener('click', () => dialog.close());
-    dialog.addEventListener('close', () => {
-      document.body.classList.remove('overflow-hidden');
-      returnFocus.focus({ preventScroll: true });
-    });
-    const errorForm = document.querySelector('.error-copy:not([hidden]) .search-box');
-    if (errorForm) {
-      const field = errorForm.elements.q;
-      errorForm.addEventListener('submit', event => {
-        event.preventDefault();
-        openSearch(field, field.value);
-      });
-      errorForm.parentElement.hidden = false;
-    }
-  }
-
   // The first photo renders without JavaScript. Template contents stay inert.
   const template = document.getElementById('header-big-imgs');
   if (!template) return;

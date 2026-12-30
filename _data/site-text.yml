@@ -64,6 +64,8 @@ en:
   search:
     exit: "Exit search"
     placeholder: "Search"
+    unavailable: "Search is unavailable."
+    count: "{count} results"
     empty: "No matches. Try another word or browse the archive."
   resume:
     open: "Open English résumé on Canva"
@@ -171,6 +173,8 @@ zh:
   search:
     exit: "退出搜索"
     placeholder: "搜索"
+    unavailable: "搜索暂时不可用。"
+    count: "{count} 条搜索结果"
     empty: "没有找到相关内容。请换个关键词，或浏览归档。"
   resume:
     open: "在 Canva 中打开英文简历"

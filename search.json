@@ -1,0 +1,7 @@
+---
+layout: null
+permalink: /search.json
+lang: en
+sitemap: false
+---
+{% include search-index.html %}

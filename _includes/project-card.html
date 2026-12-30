@@ -5,7 +5,8 @@
     {% if current_lang == 'zh' and project.link_zh %}
     {% assign project_link = project.link_zh %}
     {% endif %}
-    <div class="project-card">
+    {% assign slug = project.logo | split: '/' | last | split: '.' | first | slugify %}
+    <div class="project-card" id="project-{{ slug }}">
         <div class="project-time">{{ project.time }}</div>
         <div class="card-header">
             <a href="{{ project_link }}" target="_blank">

@@ -1,0 +1,7 @@
+---
+layout: null
+permalink: /zh/search.json
+lang: zh
+sitemap: false
+---
+{% include search-index.html %}

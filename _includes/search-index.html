@@ -1,0 +1,53 @@
+{%- assign locale = page.lang -%}
+{%- assign labels = site.data.site-text[locale] -%}
+{%- assign project_list = '/projects/' -%}
+{%- if locale == 'zh' -%}{% assign project_list = '/zh/projects/' %}{%- endif -%}
+{%- assign entries = site.posts | concat: site.html_pages -%}
+[
+  {%- for entry in entries -%}
+    {%- if entry.lang != locale or entry.search_exclude or entry.title == nil -%}{% continue %}{%- endif -%}
+    {%- comment -%}The project records below already index the bilingual detail pages.{%- endcomment -%}
+    {%- if entry.project_key and entry.translation_url -%}{% continue %}{%- endif -%}
+    {%- assign translated = entries | where: 'url', entry.translation_url | first -%}
+    {%- capture terms -%}
+      {{ entry.tags | join: ' ' }} {{ translated.title }}
+      {% for tag in entry.tags %} {{ labels.tag_labels[tag] }} {{ site.data.search_terms[tag] }} {% endfor %}
+      {% if entry.id %} {{ entry.date | date: '%B %-d, %Y' }} {{ entry.date | date: '%Y年%-m月%-d日' }} {% endif %}
+    {%- endcapture -%}
+    {
+      "title": {{ entry.title | strip_html | jsonify }},
+      "url": {{ entry.url | relative_url | jsonify }},
+      "kind": "{% if entry.id %}post{% else %}page{% endif %}",
+      "terms": {{ terms | strip | normalize_whitespace | jsonify }},
+      "summary": {{ entry.subtitle | default: '' | strip_html | jsonify }},
+      "text": {{ entry.excerpt | default: '' | strip_html | normalize_whitespace | truncate: 320 | jsonify }}
+    },
+  {%- endfor -%}
+  {%- for project in site.data.projects -%}
+    {%- assign target = project.link -%}
+    {%- if project.link_zh -%}
+      {%- if locale == 'zh' -%}{% assign target = project.link_zh %}{%- endif -%}
+    {%- else -%}
+      {%- assign slug = project.logo | split: '/' | last | split: '.' | first | slugify -%}
+      {%- assign target = project_list | append: '#project-' | append: slug -%}
+    {%- endif -%}
+    {%- capture terms -%}
+      {{ project.title.en }} {{ project.title.zh }} {{ project.tags | join: ' ' }}
+      {% for tag in project.tags %} {{ site.data.search_terms[tag] }} {% endfor %}
+    {%- endcapture -%}
+    {%- capture details -%}
+      {% for item in site.data.robot_projects %}
+        {% assign robot = item[1] %}
+        {% if project.link contains robot.slug %}{{ robot.en.abstract }} {{ robot.zh.abstract }}{% endif %}
+      {% endfor %}
+    {%- endcapture -%}
+    {
+      "title": {{ project.title[locale] | jsonify }},
+      "url": {{ target | relative_url | jsonify }},
+      "kind": "project",
+      "terms": {{ terms | strip | normalize_whitespace | jsonify }},
+      "summary": {{ project.description[locale] | jsonify }},
+      "text": {{ details | strip | normalize_whitespace | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+]

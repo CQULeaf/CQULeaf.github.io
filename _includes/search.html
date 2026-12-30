@@ -1,33 +1,27 @@
 {% if site.post_search %}
 {% assign search_lang = include.lang | default: page.lang | default: 'en' %}
 {% assign labels = site.data.site-text[search_lang] %}
-<dialog id="beautifuljekyll-search-overlay" aria-label="{{ labels.nav.search }}">
+<dialog id="beautifuljekyll-search-overlay" aria-label="{{ labels.nav.search }}"
+        data-index="{{ nav_root | append: 'search.json' | relative_url }}"
+        data-project="{{ labels.nav.projects }}" data-post="{{ labels.nav.blog }}">
   <div class="search-controls">
     <input type="text" id="nav-search-input" autocomplete="off" autofocus
            aria-label="{{ labels.nav.search }}" placeholder="{{ labels.search.placeholder }}"
-           aria-controls="search-results-container">
+           aria-controls="search-results-container" enterkeyhint="search">
     <button type="button" id="nav-search-exit" aria-label="{{ labels.search.exit }}">✕</button>
   </div>
-  <p id="search-empty" role="status" hidden>
-    {{ labels.search.empty }}
-    <a href="{{ nav_root | append: 'archive/' | relative_url }}">{{ labels.home.archive }}</a>
-  </p>
-  <ul id="search-results-container">
-    {%- assign entries = site.posts | concat: site.html_pages -%}
-    {%- for entry in entries -%}
-      {%- assign entry_lang = entry.lang | default: 'en' -%}
-      {%- if entry_lang != search_lang or entry.search_exclude or entry.title == nil -%}
-        {%- continue -%}
-      {%- endif -%}
-      {%- capture keywords -%}
-        {{ entry.subtitle | strip_html }} {{ entry.tags | join: ' ' }} {{ entry.date | date: '%B %e, %Y' }}
-        {% for tag in entry.tags %} {{ labels.tag_labels[tag] }} {% endfor %}
-        {% if entry.url == '/projects/' or entry.url == '/zh/projects/' %}
-          {% for project in site.data.projects %} {{ project.title[search_lang] }} {% endfor %}
-        {% endif %}
-      {%- endcapture -%}
-      <li hidden><a href="{{ entry.url | relative_url }}" data-keywords="{{ keywords | strip | escape }}">{{ entry.title | strip_html | escape }}</a></li>
-    {%- endfor -%}
-  </ul>
+  <div class="search-feedback" role="status">
+    <p id="search-empty" hidden>
+      {{ labels.search.empty }}
+      <a href="{{ nav_root | append: 'archive/' | relative_url }}">{{ labels.home.archive }}</a>
+    </p>
+    <p id="search-failed" hidden>
+      {{ labels.search.unavailable }}
+      <a href="{{ nav_root | append: 'archive/' | relative_url }}">{{ labels.home.archive }}</a>
+      <a href="{{ nav_root | append: 'projects/' | relative_url }}">{{ labels.nav.projects }}</a>
+    </p>
+    <span class="sr-only" id="search-count" data-label="{{ labels.search.count }}"></span>
+  </div>
+  <ul id="search-results-container"></ul>
 </dialog>
 {% endif %}

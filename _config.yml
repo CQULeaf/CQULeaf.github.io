@@ -152,6 +152,7 @@ mobile-theme-col: "#0085A1"
 
 # For any extra visual customization, you can include additional CSS files in every page on your site. List any custom CSS files here
 site-css:
+  - "/assets/css/theme.css"
   - "/assets/css/dark-mode.css"
   - "/assets/css/codeblocks.css"
   - "/assets/css/toc.css"
