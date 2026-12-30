@@ -34,7 +34,7 @@ ssh-keygen -t ed25519 -C "your_email@example.com"
 
 系统会询问密钥的保存位置。确认不会覆盖已有密钥后，才使用默认路径；否则另选文件名，并在后续命令中使用对应路径。建议设置足够强的 passphrase 来保护私钥，再交给 ssh-agent 管理，减少同一会话中反复输入口令的次数。具体说明可参考 GitHub 的[密钥生成指南](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)。
 
-![save-ssh-key](../assets/img/save-ssh-key.png)
+![Git Bash 提示选择 SSH 密钥的保存位置]({{ '/assets/img/save-ssh-key.png' | relative_url }})
 
 ### 第二步：启动 SSH Agent，并把 SSH Key 加入 Agent
 
@@ -67,4 +67,4 @@ ssh -T git@github.com
 
 首次连接时，先将主机指纹与 [GitHub 公布的指纹](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints)核对，确认一致后再接受。成功时会提示已经通过认证，同时说明 GitHub 不提供 shell 访问；官方的[连接测试说明](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection)指出，即使认证成功，这条命令也会以状态码 1 退出。
 
-![test-ssh-connection](../assets/img/test-ssh-connection.png)
+![Git Bash 显示 GitHub 已通过 SSH 身份验证]({{ '/assets/img/test-ssh-connection.png' | relative_url }})

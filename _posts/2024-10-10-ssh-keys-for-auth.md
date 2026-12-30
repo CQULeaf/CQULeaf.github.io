@@ -28,7 +28,7 @@ ssh-keygen -t ed25519 -C "your_email@example.com"
 
 When asked where to save the key, accept the default only if it will not overwrite an existing key. Otherwise, choose another filename and use that path in the commands below. Set a strong passphrase to protect the private key; ssh-agent can keep it available during your session so you do not have to enter the passphrase for every operation. See GitHub's [key generation guide](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent).
 
-![save-ssh-key](../assets/img/save-ssh-key.png)
+![Git Bash prompts for the SSH key file location]({{ '/assets/img/save-ssh-key.png' | relative_url }})
 
 ### Step 2: Start the SSH Agent and Add Your SSH Key to the Agent
 
@@ -61,4 +61,4 @@ ssh -T git@github.com
 
 On the first connection, compare the host fingerprint with [GitHub's published fingerprints](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints) before accepting it. A successful test says you have authenticated but GitHub does not provide shell access; the [connection test documentation](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection) notes that this command exits with status 1 even on success.
 
-![test-ssh-connection](../assets/img/test-ssh-connection.png)
+![GitHub confirms successful SSH authentication in Git Bash]({{ '/assets/img/test-ssh-connection.png' | relative_url }})
