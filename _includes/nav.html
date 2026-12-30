@@ -53,7 +53,7 @@
         {% include theme-toggle.html %}
       </li>
       <li class="nav-item">
-        <a class="nav-link language-toggle" id="language-toggle" href="{{ language_target | relative_url }}" title="{{ t.nav.toggle_language }}" aria-label="{{ t.nav.toggle_language }}">
+        <a class="nav-link language-toggle" id="language-toggle" href="{{ language_target | relative_url }}" title="{{ t.nav.toggle_language }}" aria-label="{{ language_target_code }} · {{ t.nav.toggle_language }}">
           <span class="language-toggle-label" lang="en">{{ language_target_code }}</span>
         </a>
       </li>

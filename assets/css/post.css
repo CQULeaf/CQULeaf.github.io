@@ -1,0 +1,165 @@
+/* Reading pages share the feed's type and colour hierarchy. */
+.post-heading {
+  padding-bottom: 1.3rem;
+  border-bottom: 1px solid var(--line);
+}
+.intro-header .post-heading h1 {
+  margin: 0 0 0.8rem;
+  line-height: 1.18;
+  letter-spacing: -0.018em;
+}
+.intro-header .post-heading:lang(zh) h1 {
+  font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+  line-height: 1.36;
+  letter-spacing: 0;
+}
+.intro-header .post-heading .post-subheading {
+  margin: 0 0 1.1rem;
+  text-wrap: pretty;
+  line-height: 1.52;
+}
+.post-heading .post-meta {
+  display: inline-block;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  margin-right: 0.4rem;
+}
+.post-meta .middot { margin-right: 0.45rem; }
+
+.blog-post {
+  font-size: clamp(1.04rem, 0.99rem + 0.25vw, 1.18rem);
+  line-height: 1.73;
+  overflow-wrap: anywhere;
+}
+.blog-post:lang(zh) { line-height: 1.88; }
+.blog-post :is(h2, h3, h4) {
+  color: var(--ink);
+  margin: 1.6em 0 0.6em;
+  line-height: 1.35;
+}
+.blog-post h2 { font-size: clamp(1.4rem, 2.4vw, 1.85rem); }
+.blog-post h3 { font-size: clamp(1.21rem, 2.1vw, 1.45rem); }
+.blog-post h4 { font-size: 1.1em; }
+.blog-post p {
+  line-height: inherit;
+  margin: 0 0 1.2em;
+  text-wrap: pretty;
+}
+.blog-post > :first-child, .blog-post li > p:first-child { margin-top: 0; }
+.blog-post :is(ul, ol) { padding-left: 1.4em; }
+.blog-post li + li { margin-top: 0.4em; }
+.blog-post li > p { margin-bottom: 0.6rem; }
+.blog-post a:not([class]) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.blog-post a:not([class]):hover { text-decoration-thickness: 2px; }
+.blog-post blockquote {
+  border-left: 3px solid var(--accent);
+  background: var(--tint);
+  padding: 1rem var(--space);
+  margin: 1.5rem 0;
+  color: var(--ink);
+  font-size: 1em;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.blog-post blockquote > :last-child { margin-bottom: 0; }
+.blog-post img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.4rem auto;
+  border-radius: var(--radius-sm);
+}
+.blog-post .caption, .blog-post figcaption { font-size: 0.94rem; color: var(--muted); }
+.blog-post hr { max-width: 30%; border-color: var(--line); margin: 2.5rem auto; }
+.blog-post :not(pre) > code {
+  padding: 0.1em 0.3em;
+  font-size: 0.86em;
+  color: var(--ink);
+  background: var(--tint);
+  border-radius: 0.2rem;
+  overflow-wrap: anywhere;
+}
+.blog-post .table-responsive {
+  margin-block: 1.5rem;
+  overflow-x: auto;
+}
+.blog-post table {
+  margin: 0 auto;
+  width: 100%;
+  font-size: 0.95em;
+  color: var(--text);
+  overflow-wrap: normal;
+}
+.blog-post table:not(.three-line) :is(th, td) {
+  padding: 0.7em 0.8em;
+  min-width: 7em;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.blog-post table:not(.three-line) th {
+  color: var(--ink);
+  background: var(--tint);
+}
+.blog-post table :is(th, td) > :last-child { margin-bottom: 0; }
+.blog-post table.three-line {
+  margin: 1.5rem auto;
+  width: auto;
+  max-width: 100%;
+  border-collapse: collapse;
+  border-block: 2px solid currentColor;
+}
+.blog-post table.three-line :is(th, td) {
+  background: transparent;
+  text-align: center;
+  padding: 0.375rem clamp(0.3rem, 1.2vw, 0.8125rem);
+}
+.blog-post table.three-line thead { border-bottom: 1px solid currentColor; }
+.math-post .MJXc-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35rem 0;
+}
+.math-post [id^="mjx-eqn-"] { scroll-margin-top: 5rem; }
+
+.blog-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  gap: 0.45rem 0.8rem;
+  font-size: 0.98rem;
+  color: var(--muted);
+}
+.blog-tags a { padding-block: 0.35rem; }
+.pagination.blog-pager { margin-block: 1.4rem; gap: 1rem; }
+.blog-pager .next { margin-left: auto; }
+.blog-pager .page-item .page-link {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  background: var(--surface);
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+}
+.blog-pager .page-item .page-link:is(:hover, :focus-visible) {
+  background: var(--tint);
+  border-color: var(--accent);
+}
+.giscus { min-height: 2rem; }
+
+@media (max-width: 575px) {
+  .post-heading .post-meta { font-size: 0.91rem; }
+  .intro-header .post-heading .post-subheading { font-size: 1.09rem; }
+  .intro-header .post-heading:lang(zh) .post-subheading { text-wrap: balance; }
+  .post-heading .post-meta + .post-meta { margin-left: 0.25rem; }
+}

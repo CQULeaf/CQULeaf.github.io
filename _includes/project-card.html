@@ -1,31 +1,29 @@
 {% assign current_lang = page.lang | default: 'en' %}
 <div class="projects-container">
-    {% for project in site.data.projects %}
-    {% assign project_link = project.link %}
-    {% if current_lang == 'zh' and project.link_zh %}
-    {% assign project_link = project.link_zh %}
-    {% endif %}
+  {% for project in site.data.projects %}
+    {% assign link = project.link %}
+    {% if current_lang == 'zh' and project.link_zh %}{% assign link = project.link_zh %}{% endif %}
     {% assign slug = project.logo | split: '/' | last | split: '.' | first | slugify %}
-    <div class="project-card" id="project-{{ slug }}">
-        <div class="project-time">{{ project.time }}</div>
-        <div class="card-header">
-            <a href="{{ project_link }}" target="_blank">
-                <div class="project-logo">
-                    {% assign lazy = true %}
-                    {% if forloop.first %}{% assign lazy = false %}{% endif %}
-                    {% include responsive-picture.html src=project.logo alt=project.alt sizes="(max-width: 560px) 96px, 168px" lazy=lazy %}
-                </div>
-            </a>
-            <h2>{{ project.title[current_lang] | default: project.title.en }}</h2>
-        </div>
-        <div class="project-content">
-            <p>{{ project.description[current_lang] | default: project.description.en }}</p>
-            <div class="project-tags">
-                {% for tag in project.tags %}
-                <span class="tag">{{ tag }}</span>
-                {% endfor %}
-            </div>
-        </div>
-    </div>
-    {% endfor %}
+    {% assign lazy = true %}
+    {% if forloop.first %}{% assign lazy = false %}{% endif %}
+    <article class="project-card" id="project-{{ slug }}">
+      <span class="project-time">{{ project.time }}</span>
+      <div class="project-logo">
+        {% include responsive-picture.html src=project.logo alt=project.alt sizes="(max-width: 560px) 96px, 168px" lazy=lazy %}
+      </div>
+      <h2>
+        <a class="project-link" href="{{ link | relative_url }}"
+           {% if link contains '://' %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ project.title[current_lang] | default: project.title.en }}</a>
+      </h2>
+      <div class="project-content">
+        <p>{{ project.description[current_lang] | default: project.description.en }}</p>
+        <ul class="project-tags">
+          {% for tag in project.tags %}<li>{{ tag }}</li>{% endfor %}
+        </ul>
+      </div>
+      <span class="project-direction" aria-hidden="true">
+        {% if link contains '://' %}{% include icon.html name="external-link-alt" %}{% else %}{% include icon.html name="arrow-right" %}{% endif %}
+      </span>
+    </article>
+  {% endfor %}
 </div>

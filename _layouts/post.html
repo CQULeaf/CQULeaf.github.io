@@ -63,9 +63,9 @@ layout: base
         <nav id="toc-content" aria-label="{{ t.post.toc }}"></nav>
       </details>
 
-      <div class="blog-post{% if page.math %} math-post{% endif %}">
+      <article class="blog-post{% if page.math %} math-post{% endif %}" aria-label="{{ page.title | strip_html | escape }}">
         {{ content }}
-      </div>
+      </article>
 
       {% if page.tags.size > 0 %}
         <div class="blog-tags">

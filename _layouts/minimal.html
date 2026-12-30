@@ -12,8 +12,18 @@ common-js:
 
   {% include head.html %}
 
+  {% assign t = site.data.site-text[page.lang] %}
+  {% assign projects_root = '/projects/' %}
+  {% if page.lang == 'zh' %}{% assign projects_root = '/zh/projects/' %}{% endif %}
   <body data-current-lang="{{ page.lang }}">
     {% include theme-start.html %}
+
+    <nav class="project-tools" aria-label="{{ t.nav.projects }}">
+      {% if page.translation_url %}
+        <a class="project-return" href="{{ projects_root | relative_url }}">{% include icon.html name="arrow-left" %} {{ t.nav.projects }}</a>
+      {% endif %}
+      {% include theme-toggle.html %}
+    </nav>
 
     <main class="{% if page.full-width %} container-fluid {% else %} container-md {% endif %} main-content">
       {% if page.before-content %}

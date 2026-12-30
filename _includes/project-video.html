@@ -1,0 +1,5 @@
+{%- assign source = asset_root | append: '/videos/' | append: include.file -%}
+<video controls playsinline aria-label="{{ include.label | escape }}"
+       {% if include.secondary %}muted loop preload="none" data-nearby{% else %}preload="metadata"{% endif %}>
+  <source src="{{ source | relative_url }}" type="{% if include.file contains '.webm' %}video/webm{% else %}video/mp4{% endif %}">
+</video>

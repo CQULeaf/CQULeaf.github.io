@@ -18,7 +18,7 @@
     button.type = 'button';
     button.className = 'copy-button';
     button.textContent = 'Copy';
-    button.setAttribute('aria-label', zh ? '复制代码' : 'Copy code to clipboard');
+    button.setAttribute('aria-label', zh ? 'Copy · 复制代码' : 'Copy code to clipboard');
     const status = document.createElement('span');
     status.className = 'sr-only';
     status.setAttribute('role', 'status');

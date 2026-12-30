@@ -1,5 +1,6 @@
 ---
 layout: default
+css: /assets/css/error-page.css
 lang: en
 language: en
 search_exclude: true
@@ -7,211 +8,6 @@ sitemap: false
 title: "404 - Page Not Found"
 permalink: /404.html
 ---
-
-<style>
-  .error-page {
-    min-height: calc(100vh - 200px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 3rem 1rem;
-  }
-
-  .error-content {
-    text-align: center;
-    width: 100%;
-    max-width: 600px;
-  }
-
-  .error-illustration {
-    max-width: 280px;
-    margin: 0 auto 2rem;
-    animation: float 3s ease-in-out infinite;
-  }
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
-  }
-
-  .error-code {
-    font-size: 7rem;
-    font-weight: 800;
-    font-family: var(--site-font);
-    color: #008AFF;
-    margin: 0;
-    line-height: 1;
-    text-shadow: 2px 2px 0 rgba(0, 138, 255, 0.1);
-  }
-
-  .error-title {
-    font-size: 1.75rem;
-    font-weight: 600;
-    font-family: var(--site-font);
-    color: #404040;
-    margin: 0.5rem 0 1rem;
-  }
-
-  .error-message {
-    font-size: 1.1rem;
-    color: #666;
-    line-height: 1.6;
-    margin-bottom: 2rem;
-  }
-
-  .error-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    justify-content: center;
-    margin-bottom: 2rem;
-  }
-
-  .error-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1.5rem;
-    font-size: 0.95rem;
-    font-weight: 600;
-    font-family: var(--site-font);
-    text-decoration: none;
-    border-radius: 0.375rem;
-    transition: all 0.2s ease;
-  }
-
-  .error-btn-primary {
-    background-color: #0069c2;
-    color: #fff;
-    border: 2px solid #008AFF;
-  }
-
-  .error-btn-primary:hover {
-    background-color: #0070cc;
-    border-color: #0070cc;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 138, 255, 0.3);
-  }
-
-  .error-btn-secondary {
-    background-color: transparent;
-    color: #404040;
-    border: 2px solid #ddd;
-  }
-
-  .error-btn-secondary:hover {
-    border-color: #008AFF;
-    color: #008AFF;
-    transform: translateY(-2px);
-  }
-
-  .error-search {
-    margin-top: 2rem;
-    padding-top: 2rem;
-    border-top: 1px solid #eee;
-  }
-
-  .error-search p {
-    font-size: 0.9rem;
-    color: #666;
-    margin-bottom: 1rem;
-  }
-
-  .search-box {
-    display: flex;
-    max-width: 400px;
-    margin: 0 auto;
-    border: 2px solid #ddd;
-    border-radius: 0.5rem;
-    overflow: hidden;
-    transition: border-color 0.2s ease;
-  }
-
-  .search-box:focus-within {
-    border-color: #008AFF;
-  }
-
-  .search-box input {
-    flex: 1;
-    min-width: 0;
-    padding: 0.75rem 1rem;
-    font-size: 1rem;
-    border: none;
-    outline: none;
-    font-family: inherit;
-  }
-
-  .search-box button {
-    padding: 0.75rem 1.25rem;
-    background-color: #0069c2;
-    border: none;
-    color: #fff;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-  }
-
-  .search-box button:hover {
-    background-color: #0070cc;
-  }
-
-  .quick-links {
-    margin-top: 2rem;
-  }
-
-  .quick-links p {
-    font-size: 0.85rem;
-    color: #666;
-    margin-bottom: 0.75rem;
-  }
-
-  .quick-links a {
-    color: #008AFF;
-    text-decoration: none;
-    margin: 0 0.5rem;
-    font-size: 0.9rem;
-  }
-
-  .quick-links a:hover {
-    text-decoration: underline;
-  }
-
-  @media (max-width: 576px) {
-    .error-code {
-      font-size: 5rem;
-    }
-
-    .error-title {
-      font-size: 1.4rem;
-    }
-
-    .error-message {
-      font-size: 1rem;
-    }
-
-    .error-illustration {
-      max-width: 200px;
-    }
-
-    .error-actions {
-      flex-direction: column;
-    }
-
-    .error-btn {
-      width: 100%;
-      justify-content: center;
-    }
-  }
-  [data-theme="dark"] .error-content h2,
-  [data-theme="dark"] .error-content p {
-    color: inherit;
-  }
-  body[data-theme="dark"] .error-btn-primary {
-    color: #fff !important;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .error-illustration { animation: none; }
-  }
-</style>
 
 <div class="error-page">
   <div class="error-content">
@@ -226,14 +22,14 @@ permalink: /404.html
         <h2 class="error-title">{{ copy.error_404.heading }}</h2>
         <p class="error-message">{{ copy.error_404.message }}</p>
         <div class="error-actions">
-          <a href="{{ root | relative_url }}" class="error-btn error-btn-primary">{{ copy.error_404.back_home }}</a>
-          <a href="{{ root | append: 'projects/' | relative_url }}" class="error-btn error-btn-secondary">{{ copy.error_404.view_projects }}</a>
+          <a href="{{ root | relative_url }}" class="site-action primary">{{ copy.error_404.back_home }}</a>
+          <a href="{{ root | append: 'projects/' | relative_url }}" class="site-action">{{ copy.error_404.view_projects }}</a>
         </div>
         {% if site.post_search %}
           <div class="error-search" hidden>
             <form class="search-box" role="search" action="{{ root | append: 'archive/' | relative_url }}">
               <input type="search" name="q" placeholder="{{ copy.error_404.search_placeholder }}" aria-label="{{ copy.nav.search }}" required>
-              <button type="submit" aria-haspopup="dialog">{{ copy.nav.search }}</button>
+              <button class="site-action primary" type="submit" aria-haspopup="dialog">{{ copy.nav.search }}</button>
             </form>
           </div>
         {% endif %}

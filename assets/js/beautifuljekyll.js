@@ -89,7 +89,9 @@
   function rotate() {
     if (header.getBoundingClientRect().bottom <= 0) return schedule();
     changing = true;
-    const next = (current + Math.floor(Math.random() * (photos.length - 1))) % photos.length + 1;
+    // Advance at least one and at most length - 1 places, then wrap to index 0.
+    const step = 1 + Math.floor(Math.random() * (photos.length - 1));
+    const next = (current + step) % photos.length;
     const layer = photos[next].cloneNode(true);
     const image = layer.querySelector('img');
     layer.classList.add('big-img-transition');

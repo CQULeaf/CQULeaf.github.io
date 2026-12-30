@@ -3,7 +3,9 @@
 {% assign copy = project[lang] | default: project.en %}
 {% assign asset_root = '/assets/projects/' | append: project.slug %}
 
-<article class="robot-project-page">
+<article class="robot-project-page"
+         data-video-error="{% if lang == 'zh' %}视频暂时无法播放{% else %}Video unavailable{% endif %}"
+         data-open-video="{% if lang == 'zh' %}打开原视频{% else %}Open original video{% endif %}">
   <header class="robot-project-header">
     <div class="robot-project-container">
       <h1>
@@ -19,40 +21,30 @@
         <span>{{ copy.authors }}</span>
         <span>{{ copy.venue }}</span>
       </div>
-      <div class="robot-project-actions" role="group" aria-label="Project links">
-	        {% if project.paper %}
-	        <a class="robot-project-button" href="{{ project.paper }}">Paper</a>
-	        {% endif %}
-	        {% if project.tech_report %}
-	        <a class="robot-project-button" href="{{ project.tech_report }}">{% if lang == 'zh' %}技术报告{% else %}Tech Report{% endif %}</a>
-	        {% endif %}
-	        {% if project.repo %}
-	        <a class="robot-project-button" href="{{ project.repo }}">Code</a>
-	        {% endif %}
-        <a class="robot-project-button" href="#videos">Videos</a>
+      <div class="robot-project-actions" role="group" aria-label="{% if lang == 'zh' %}项目链接{% else %}Project links{% endif %}">
+        {% if project.paper %}
+        <a class="robot-project-button site-action" href="{{ project.paper }}">Paper</a>
+        {% endif %}
+        {% if project.tech_report %}
+        <a class="robot-project-button site-action" href="{{ project.tech_report }}">{% if lang == 'zh' %}技术报告{% else %}Tech Report{% endif %}</a>
+        {% endif %}
+        {% if project.repo %}
+        <a class="robot-project-button site-action" href="{{ project.repo }}">Code</a>
+        {% endif %}
+        <a class="robot-project-button site-action primary" href="#videos">Videos</a>
         {% if page.translation_url %}
-        <a class="robot-project-button" href="{{ page.translation_url }}">{% if lang == 'zh' %}English{% else %}中文{% endif %}</a>
+        <a class="robot-project-button site-action" href="{{ page.translation_url }}">{% if lang == 'zh' %}English{% else %}中文{% endif %}</a>
         {% endif %}
       </div>
     </div>
   </header>
 
-  <main class="robot-project-container">
+  <div class="robot-project-container">
     {% if project.hero_video %}
       <section class="robot-project-hero-video" id="videos" aria-labelledby="main-video-title">
         <h2 id="main-video-title">{{ copy.main_video_title }}</h2>
         <div class="robot-video-card robot-video-card-main">
-          {% assign hero_video_type = 'video/mp4' %}
-          {% if project.hero_video contains '.webm' %}
-          {% assign hero_video_type = 'video/webm' %}
-          {% endif %}
-          <video controls playsinline preload="metadata">
-            <source src="{{ asset_root }}/videos/{{ project.hero_video }}" type="{{ hero_video_type }}">
-          </video>
-          <div class="robot-video-pending">
-            <span>{% if lang == 'zh' %}等待视频{% else %}Video pending{% endif %}</span>
-            <code>{{ asset_root }}/videos/{{ project.hero_video }}</code>
-          </div>
+          {% include project-video.html file=project.hero_video label=copy.main_video_title %}
         </div>
       </section>
     {% elsif project.featured_videos %}
@@ -65,18 +57,8 @@
           {% for item in project.featured_videos %}
           {% assign item_label = item.label[lang] | default: item.label.en %}
           {% assign item_kicker = item.kicker[lang] | default: item.kicker.en %}
-          {% assign item_video_type = 'video/mp4' %}
-          {% if item.file contains '.webm' %}
-          {% assign item_video_type = 'video/webm' %}
-          {% endif %}
           <figure class="robot-video-card robot-video-card-featured">
-            <video controls playsinline preload="metadata">
-              <source src="{{ asset_root }}/videos/{{ item.file }}" type="{{ item_video_type }}">
-            </video>
-            <div class="robot-video-pending">
-              <span>{% if lang == 'zh' %}等待视频{% else %}Video pending{% endif %}</span>
-              <code>{{ asset_root }}/videos/{{ item.file }}</code>
-            </div>
+            {% include project-video.html file=item.file label=item_label %}
             <figcaption>
               {% if item_kicker %}
               <span class="robot-video-kicker">{{ item_kicker }}</span>
@@ -90,7 +72,7 @@
     {% endif %}
 
     {% if copy.abstract %}
-    <section class="robot-project-abstract" aria-label="Project abstract">
+    <section class="robot-project-abstract" aria-label="{% if lang == 'zh' %}项目摘要{% else %}Project abstract{% endif %}">
       <p>{{ copy.abstract }}</p>
     </section>
     {% endif %}
@@ -104,18 +86,8 @@
         <div class="robot-video-grid">
           {% for item in section.videos %}
           {% assign item_label = item.label[lang] | default: item.label.en %}
-          {% assign item_video_type = 'video/mp4' %}
-          {% if item.file contains '.webm' %}
-          {% assign item_video_type = 'video/webm' %}
-          {% endif %}
           <figure class="robot-video-card">
-            <video controls playsinline muted loop preload="metadata">
-              <source src="{{ asset_root }}/videos/{{ item.file }}" type="{{ item_video_type }}">
-            </video>
-            <div class="robot-video-pending">
-              <span>{% if lang == 'zh' %}等待视频{% else %}Video pending{% endif %}</span>
-              <code>{{ asset_root }}/videos/{{ item.file }}</code>
-            </div>
+            {% include project-video.html file=item.file label=item_label secondary=true %}
             <figcaption>{{ item_label }}</figcaption>
           </figure>
           {% endfor %}
@@ -123,5 +95,5 @@
       </section>
       {% endfor %}
     {% endif %}
-  </main>
+  </div>
 </article>

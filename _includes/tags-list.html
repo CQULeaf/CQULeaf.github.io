@@ -11,7 +11,7 @@
 {% assign tags_list = raw_tags | uniq | sort %}
 
 {%- for tag in tags_list -%}
-    <a href="#{{- tag -}}" class="btn btn-primary tag-btn">{% include icon.html name="tag" %}&nbsp;{{ tag_labels[tag] | default: tag }}&nbsp;({{ site.tags[tag] | where: "lang", current_lang | size }})</a>
+    <a href="#{{- tag -}}" class="tag-btn">{% include icon.html name="tag" %}&nbsp;{{ tag_labels[tag] | default: tag }}&nbsp;({{ site.tags[tag] | where: "lang", current_lang | size }})</a>
 {%- endfor -%}
 
 <div id="full-tags-list">

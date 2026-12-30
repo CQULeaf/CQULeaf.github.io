@@ -1,3 +1,5 @@
+{% assign footer_home = '/' %}
+{% if page.lang == 'zh' %}{% assign footer_home = '/zh/' %}{% endif %}
 <footer class="footer-min">
   <div class="text-muted">
     {% if site.author %}
@@ -12,7 +14,7 @@
 
     {% if site.url-pretty %}
       &nbsp;&nbsp;&bull;&nbsp;&nbsp;
-      <a href="{{ '/' | absolute_url }}">{{ site.url-pretty }}</a>
+      <a href="{{ footer_home | absolute_url }}">{{ site.url-pretty }}</a>
     {% endif %}
   </div>
 </footer>

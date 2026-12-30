@@ -210,6 +210,9 @@
     {% endfor %}
   {% endif %}
 
+  {% if page.layout == 'post' %}
+    <link rel="stylesheet" href="{% include asset.html path='/assets/css/post.css' %}">
+  {% endif %}
   {% if has_code %}
     <link rel="stylesheet" href="{% include asset.html path='/assets/css/codeblocks.css' %}">
   {% endif %}
