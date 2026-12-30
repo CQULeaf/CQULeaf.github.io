@@ -1,0 +1,14 @@
+{% assign project = site.data.robot_projects[page.project_key] %}
+{% assign document_url = project.paper | default: project.tech_report %}
+{% assign pdf = '/assets' | append: document_url | append: 'main.pdf' | relative_url %}
+<article class="paper-viewer">
+  <header>
+    <h1>{{ page.title }}</h1>
+    <nav aria-label="{{ page.title | escape }}">
+      <a href="{{ '/projects/' | append: project.slug | append: '/' | relative_url }}">Project</a>
+      <a href="{{ pdf }}">Open PDF</a>
+      <a href="{{ pdf }}" download>Download</a>
+    </nav>
+  </header>
+  <iframe title="{{ page.title | escape }}" src="{{ pdf }}"></iframe>
+</article>

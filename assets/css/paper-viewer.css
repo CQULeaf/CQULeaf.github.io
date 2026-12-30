@@ -1,0 +1,40 @@
+.paper-viewer {
+  min-height: calc(100vh - 72px);
+  display: flex;
+  flex-direction: column;
+  background: #f6f7f9;
+}
+
+.paper-viewer header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+  background: #fff;
+  border-bottom: 1px solid #d9dee7;
+}
+
+.paper-viewer h1 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.paper-viewer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.paper-viewer a {
+  color: #2454a6;
+}
+
+.paper-viewer iframe {
+  width: 100%;
+  flex: 1;
+  min-height: 78vh;
+  border: 0;
+}

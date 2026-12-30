@@ -31,18 +31,13 @@
 
   <div class="navbar-collapse" id="main-navbar">
     <ul class="navbar-nav ml-auto">
-      <li class="nav-item">
-        <a class="nav-link" href="{{ nav_root | relative_url }}">{{ t.nav.blog }}</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" href="{{ nav_root | append: 'projects/' | relative_url }}">{{ t.nav.projects }}</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" href="{{ nav_root | append: 'aboutme/' | relative_url }}">{{ t.nav.about }}</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" href="{{ nav_root | append: 'resume/' | relative_url }}">{{ t.nav.resume }}</a>
-      </li>
+      {% for item in site.navbar-links %}
+        {% assign label = item[0] %}
+        {% assign dest = nav_root | append: item[1] %}
+        <li class="nav-item">
+          <a class="nav-link" href="{{ dest | relative_url }}"{% if page.url == dest %} aria-current="page"{% endif %}>{{ t.nav[label] }}</a>
+        </li>
+      {% endfor %}
       {% if site.post_search %}
         <li class="nav-item" hidden>
           <button type="button" class="nav-link" id="nav-search-link" aria-label="{{ t.nav.search }}" aria-haspopup="dialog" title="{{ t.nav.search }}">

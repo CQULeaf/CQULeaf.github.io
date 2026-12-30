@@ -1,114 +1,49 @@
 ---
 layout: page
-css: /assets/css/contact-form.css
+css: [/assets/css/about.css, /assets/css/contact-form.css]
 js: /assets/js/contact-form.js
 lang: en
 language: en
 translation_url: /zh/aboutme/
 title: About Me
 subtitle: Quickly come and make a friend with me
+info_heading: Base Info
+cards:
+  - title: Who I Am
+    icon: user-astronaut
+    text: >-
+      I'm <strong>Xuhang Ye</strong>, a Computer Science student at <strong>Chongqing University</strong>. This website documents my academic journey, projects, and personal growth.
+  - title: What I Do
+    icon: rocket
+    text: >-
+      I take courses, build projects, participate in competitions, and explore research. Each experience deepens my understanding of CS and makes the journey more exciting.
+  - title: Why This Blog
+    icon: lightbulb
+    text: >-
+      I share both successes and failures—not just the highlights, but also the challenges and how I overcame them. Whether you're new to CS or already on your path, I hope these posts help you learn and grow alongside me.
+  - title: Let's Connect
+    icon: handshake
+    text: >-
+      Interested in collaborating or just want to say hi? Reach out via <a href="mailto:cquleaf@yexuhang.com">email</a> or check out <a href="https://github.com/CQULeaf" target="_blank">my GitHub</a>. I'm always happy to meet new people!
+journey_heading: My Journey
+journey:
+  - date: "2023 Sep"
+    title: Started at Chongqing University
+    text: >-
+      Embarked on my CS journey at one of China's top universities.
+  - date: "2024 Feb"
+    title: First Major Project
+    text: >-
+      Completed my first substantial course project, learned Git and collaboration.
+  - date: "2024 Jul"
+    title: Summer Internship
+    text: >-
+      First internship experience—shipped features to real users.
+  - date: "2025 Jan"
+    title: Research Exploration
+    text: >-
+      Started exploring academic research in distributed systems.
+contact_heading: Contact Me
 ---
 
-<style>
-  {% include_relative assets/css/about-card.scss %}
-  {% include_relative assets/css/timeline.scss %}
-</style>
-
-<h1 class="about-section-title">Base Info</h1>
-
-<div class="about-card">
-  <div class="about-card-header">
-    <div class="about-card-icon">
-      <span class="fa fa-user-astronaut"></span>
-    </div>
-    <h2 class="about-card-title">Who I Am</h2>
-  </div>
-  <div class="about-card-content">
-    <p>I'm <strong>Xuhang Ye</strong>, a Computer Science student at <strong>Chongqing University</strong>. This website documents my academic journey, projects, and personal growth.</p>
-  </div>
-</div>
-
-<div class="about-card">
-  <div class="about-card-header">
-    <div class="about-card-icon">
-      <span class="fa fa-rocket"></span>
-    </div>
-    <h2 class="about-card-title">What I Do</h2>
-  </div>
-  <div class="about-card-content">
-    <p>I take courses, build projects, participate in competitions, and explore research. Each experience deepens my understanding of CS and makes the journey more exciting.</p>
-  </div>
-</div>
-
-<div class="about-card">
-  <div class="about-card-header">
-    <div class="about-card-icon">
-      <span class="fa fa-lightbulb"></span>
-    </div>
-    <h2 class="about-card-title">Why This Blog</h2>
-  </div>
-  <div class="about-card-content">
-    <p>I share both successes and failures—not just the highlights, but also the challenges and how I overcame them. Whether you're new to CS or already on your path, I hope these posts help you learn and grow alongside me.</p>
-  </div>
-</div>
-
-<div class="about-card highlight">
-  <div class="about-card-header">
-    <div class="about-card-icon">
-      <span class="fa fa-handshake"></span>
-    </div>
-    <h2 class="about-card-title">Let's Connect</h2>
-  </div>
-  <div class="about-card-content">
-    <p>Interested in collaborating or just want to say hi? Reach out via <a href="mailto:cquleaf@yexuhang.com">email</a> or check out <a href="https://github.com/CQULeaf" target="_blank">my GitHub</a>. I'm always happy to meet new people!</p>
-  </div>
-</div>
-
-<h1 class="about-section-title">My Journey</h1>
-<div class="timeline-section">
-  <div class="timeline-wrapper">
-  <div class="timeline">
-    <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="timeline-date">2023 Sep</div>
-      <div class="timeline-content">
-        <div class="timeline-title">Started at Chongqing University</div>
-        <p class="timeline-desc">Embarked on my CS journey at one of China's top universities.</p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="timeline-date">2024 Feb</div>
-      <div class="timeline-content">
-        <div class="timeline-title">First Major Project</div>
-        <p class="timeline-desc">Completed my first substantial course project, learned Git and collaboration.</p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="timeline-date">2024 Jul</div>
-      <div class="timeline-content">
-        <div class="timeline-title">Summer Internship</div>
-        <p class="timeline-desc">First internship experience—shipped features to real users.</p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="timeline-date">2025 Jan</div>
-      <div class="timeline-content">
-        <div class="timeline-title">Research Exploration</div>
-        <p class="timeline-desc">Started exploring academic research in distributed systems.</p>
-      </div>
-    </div>
-  </div>
-  </div>
-</div>
-
-<div id="contactme-section">
-<h1 class="about-section-title">Contact Me</h1>
-
-{% include contact-form.html %}
-</div>
+{% include about.html %}

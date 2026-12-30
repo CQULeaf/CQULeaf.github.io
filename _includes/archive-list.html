@@ -1,0 +1,40 @@
+{% assign current_lang = page.lang | default: 'en' %}
+{% assign t = site.data.site-text[current_lang] | default: site.data.site-text.en %}
+{% assign tag_labels = t.tag_labels | default: site.data.site-text.en.tag_labels %}
+{% assign lang_posts = site.posts | where: "lang", current_lang %}
+{% assign month_format = '%b' %}
+{% if current_lang == 'zh' %}{% assign month_format = '%m月' %}{% endif %}
+{% assign posts_by_year = lang_posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+
+<div class="archive-container">
+  {% for year in posts_by_year reversed %}
+    <div class="archive-year">
+      <h2 class="archive-year-title">
+        <span class="year-badge">{{ year.name }}</span>
+        <span class="year-count">({{ year.items | size }} {{ t.archive_page.posts_suffix }})</span>
+      </h2>
+
+      <div class="archive-list">
+        {% assign sorted_posts = year.items | sort: "date" | reverse %}
+        {% for post in sorted_posts %}
+          <div class="archive-post-item">
+            <span class="archive-post-date">
+              <span class="date-month">{{ post.date | date: month_format }}</span>
+              <span class="date-day">{{ post.date | date: "%-d" }}</span>
+            </span>
+            <span class="archive-post-title">
+              <a href="{{ post.url | relative_url }}">{{ post.title | strip_html }}</a>
+            </span>
+            {% if post.tags.size > 0 %}
+              <span class="archive-post-tags">
+                {% for tag in post.tags limit: 2 %}
+                  <span class="tag-mini">{{ tag_labels[tag] | default: tag }}</span>
+                {% endfor %}
+              </span>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endfor %}
+</div>

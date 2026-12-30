@@ -21,15 +21,10 @@ author: Xuhang Ye
 ###############################################
 
 navbar-links:
-  Blog: "/"
-  Projects: "projects"
-  About Me: "aboutme"
-  Resume: "resume"
-
-  # Resources:
-  #   - Beautiful Jekyll: "https://beautifuljekyll.com"
-  #   - Learn markdown: "https://www.markdowntutorial.com/"
-  # Author's home: "https://deanattali.com"
+  blog: ""
+  projects: "projects/"
+  about: "aboutme/"
+  resume: "resume/"
 
 ################
 # --- Logo --- #
