@@ -152,19 +152,27 @@
     const photo = new Image();
     photo.onerror = () => { loading = false; };
     photo.onload = () => {
-      loading = false;
-      if (!visible()) return;
+      if (!visible()) {
+        loading = false;
+        return;
+      }
       const layer = document.createElement('div');
       layer.className = 'big-img-transition';
       layer.style.backgroundImage = 'url("' + photo.src + '")';
-      header.prepend(layer);
-      requestAnimationFrame(() => requestAnimationFrame(() => { layer.style.opacity = '1'; }));
-      setTimeout(() => {
+      function finish() {
+        clearTimeout(fallback);
+        layer.removeEventListener('transitionend', finish);
         header.style.backgroundImage = layer.style.backgroundImage;
         caption.textContent = images.getAttribute('data-img-desc-' + next) || '';
         layer.remove();
         current = next;
-      }, 1050);
+        loading = false;
+      }
+      // Match the caption to the CSS fade, even when transitions are disabled.
+      const fallback = setTimeout(finish, 1050);
+      layer.addEventListener('transitionend', finish);
+      header.prepend(layer);
+      requestAnimationFrame(() => requestAnimationFrame(() => { layer.style.opacity = '1'; }));
     };
     photo.src = images.getAttribute('data-img-src-' + next);
   }

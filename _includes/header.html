@@ -37,7 +37,17 @@
           {% if page.subtitle %}
             {% if include.type == "page" %}
               <hr class="small">
-              <span class="{{ include.type }}-subheading">{{ page.subtitle | strip_html }}</span>
+              <span class="{{ include.type }}-subheading">
+                {%- if page.cover-img and page.subtitle contains ' / ' -%}
+                  {%- assign parts = page.subtitle | strip_html | split: ' / ' -%}
+                  {%- for part in parts -%}
+                    {%- unless forloop.first -%}<span class="subtitle-divider"> / </span>{%- endunless -%}
+                    <span>{{ part }}</span>
+                  {%- endfor -%}
+                {%- else -%}
+                  {{ page.subtitle | strip_html }}
+                {%- endif -%}
+              </span>
             {% else %}
               <h2 class="{{ include.type }}-subheading">{{ page.subtitle | strip_html }}</h2>
             {% endif %}
