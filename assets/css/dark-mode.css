@@ -189,11 +189,11 @@ body[data-theme="dark"] .char-counter {
 
 body[data-theme="dark"] .submit-btn {
   background: linear-gradient(135deg, #6bb3f0 0%, #8ecaff 100%) !important;
-  color: #ffffff !important;
+  color: #142436 !important;
   font-weight: 600 !important;
 }
 
-body[data-theme="dark"] .submit-btn:hover {
+body[data-theme="dark"] .submit-btn:not(:disabled):hover {
   box-shadow: 0 5px 20px rgba(107, 179, 240, 0.5) !important;
   transform: translateY(-2px) !important;
 }

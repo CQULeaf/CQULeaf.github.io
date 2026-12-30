@@ -40,7 +40,7 @@
 }
 
 .floating-input:focus {
-  border-color: #008AFF;
+  border-color: #0065ab;
   box-shadow: 0 0 0 3px rgba(0, 138, 255, 0.2);
   outline: none;
 }
@@ -51,8 +51,8 @@
   top: 1rem;
   transform: translateY(0);
   transition: all 0.3s ease;
-  pointer-events: none;
-  color: #888;
+  cursor: text;
+  color: #666;
   background: white;
   padding: 0 0.25rem;
   font-size: 1rem;
@@ -63,11 +63,12 @@
   top: -0.5rem;
   left: 2.5rem;
   font-size: 0.8rem;
-  color: #008AFF;
+  color: #0065ab;
 }
 
 .message-group .floating-input {
   padding-top: 1.5rem;
+  padding-bottom: 2rem;
   min-height: 120px;
 }
 
@@ -83,13 +84,14 @@
 .char-counter {
   position: absolute;
   right: 1rem;
-  bottom: 0.5rem;
+  bottom: 0.4rem;
+  pointer-events: none;
   font-size: 0.8rem;
   color: #666;
 }
 
 .submit-btn {
-  background: linear-gradient(135deg, #008AFF 0%, #7c3aed 100%);
+  background: linear-gradient(135deg, #006bc3 0%, #7c3aed 100%);
   border: none;
   padding: 0.75rem 2rem;
   border-radius: 25px;
@@ -102,17 +104,29 @@
   margin-top: 1rem;
 }
 
-.submit-btn:hover {
+.submit-btn:not(:disabled):hover {
   transform: translateY(-2px);
   box-shadow: 0 5px 15px rgba(0, 138, 255, 0.4);
 }
 
-.loading-dots {
-  display: none;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+.submit-btn:disabled {
+  cursor: wait;
+  opacity: 0.8;
+}
+
+#contact-status {
+  margin: 1rem 0 0;
+  font-size: 1rem;
+}
+
+#contact-status:empty {
+  margin: 0;
+}
+
+#contact-alternative {
+  color: #0065ab;
+  font-size: 1rem;
+  text-decoration: underline;
 }
 
 @media (max-width: 768px) {
